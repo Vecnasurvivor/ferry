@@ -12,6 +12,23 @@ use std::{
 /// A hung phone or adb server must not hang the agent. Generous: a UI dump on a slow phone takes several seconds.
 const TIMEOUT: Duration = Duration::from_secs(30);
 
+/// The adb program: yours on PATH if you have one, otherwise the one shipped next to Ferry.
+/// Yours comes first because two adb versions on one computer keep restarting each other's server.
+/// On Windows it runs without flashing a console window.
+pub fn adb() -> Command {
+    let name = format!("adb{}", std::env::consts::EXE_SUFFIX);
+    let on_path = std::env::var_os("PATH").is_some_and(|p| std::env::split_paths(&p).any(|d| d.join(&name).is_file()));
+    let bundled = std::env::current_exe().ok().and_then(|exe| Some(exe.parent()?.join(&name))).filter(|p| p.is_file());
+    #[allow(unused_mut)]
+    let mut c = match bundled {
+        Some(p) if !on_path => Command::new(p),
+        _ => Command::new(name),
+    };
+    #[cfg(windows)]
+    std::os::windows::process::CommandExt::creation_flags(&mut c, 0x0800_0000); // CREATE_NO_WINDOW
+    c
+}
+
 /// Like `Command::output`, but kills the program when it runs past `limit`.
 pub fn output_within(cmd: &mut Command, limit: Duration) -> std::io::Result<Output> {
     let mut child = cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()?;
@@ -50,7 +67,7 @@ impl Adb {
     }
 
     fn exec(&self, args: &[&str], with_serial: bool) -> Result<Vec<u8>, String> {
-        let mut c = Command::new("adb");
+        let mut c = adb();
         if let (true, Some(s)) = (with_serial, &self.serial) {
             c.args(["-s", s]);
         }

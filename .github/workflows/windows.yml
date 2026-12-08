@@ -54,7 +54,10 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory ferry-windows | Out-Null
-          Copy-Item engine/target/release/ferry.exe, desktop/target/release/ferry-desktop.exe, desktop/README-windows.txt ferry-windows/
+          Copy-Item engine/target/release/ferry.exe, desktop/target/release/ferry-desktop.exe, desktop/README-windows.txt, desktop/uninstall-windows.ps1 ferry-windows/
+          Copy-Item design/brand/ferry.ico ferry-windows/
+          Rename-Item ferry-windows/uninstall-windows.ps1 uninstall.ps1
+          bash desktop/fetch-extras.sh ferry-windows win
           Compress-Archive ferry-windows/* ferry-windows-x86_64.zip
       - uses: actions/upload-artifact@v4
         with:

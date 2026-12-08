@@ -1,7 +1,7 @@
 //! Live video and instant control of one phone. Two ways in, one picture:
 //!   USB: the scrcpy server on the phone (Apache-2.0, Genymobile), about 50 fps, touches on scrcpy's control channel.
 //!   Direct: the Ferry phone app over the encrypted link (no cable, same Wi-Fi), H.264 from its screen sharing.
-//! The H.264 is decoded (ffmpeg for USB, OpenH264 inside Ferry for the phone app) and every picture lands in `Frames`.
+//! The H.264 is decoded inside Ferry (OpenH264, both ways in) and every picture lands in `Frames`.
 //! The scrcpy path is pinned to server 1.25 (the protocol changes between versions).
 
 use eframe::egui;
@@ -135,37 +135,6 @@ pub struct Stream {
     alive: Arc<AtomicBool>,
 }
 
-/// Starts ffmpeg and a thread that puts every decoded picture into `frames`. Feed H.264 into the returned stdin.
-fn decoder(w: u16, h: u16, frames: Frames, stats: Arc<Stats>, alive: Arc<AtomicBool>, ctx: egui::Context) -> Result<(Child, ChildStdin), String> {
-    let mut ffmpeg = Command::new("ffmpeg")
-        .args([
-            // Tested live at about 50 frames/s. Do NOT add "-fflags nobuffer" or "-flags low_delay": they make
-            // ffmpeg decode a single frame from this stream. "-fps_mode passthrough" needs ffmpeg 5.1+ (older: "-vsync 0").
-            // "-threads 1": the default frame threading holds back several pictures before showing one.
-            "-hide_banner", "-loglevel", "error", "-threads", "1", "-probesize", "32", "-analyzeduration", "0", "-f", "h264", "-i", "pipe:0",
-            "-vf", &format!("scale={w}:{h}"), "-pix_fmt", "rgba", "-fps_mode", "passthrough", "-f", "rawvideo", "pipe:1",
-        ])
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(|e| format!("could not start ffmpeg ({e}). Is it installed?"))?;
-    let stdin = ffmpeg.stdin.take().unwrap();
-    let mut out = ffmpeg.stdout.take().unwrap();
-
-    let (fw, fh) = (w as usize, h as usize);
-    thread::spawn(move || {
-        let mut frame = vec![0u8; fw * fh * 4];
-        let mut counter = Counter::new();
-        while out.read_exact(&mut frame).is_ok() {
-            counter.show(&frames, &stats, &ctx, [fw, fh], &frame);
-        }
-        alive.store(false, Ordering::Relaxed);
-        ctx.request_repaint();
-    });
-    Ok((ffmpeg, stdin))
-}
-
 /// Counts pictures for the connection line and hands each one to the window.
 struct Counter {
     count: u32,
@@ -226,6 +195,21 @@ impl LinkDecoder {
     }
 }
 
+/// One packet from the scrcpy 1.25 server with send_frame_meta=true: 8 bytes of time and flags (the top bit marks codec
+/// settings), 4 bytes of length, then the packet. See ScreenEncoder.writeFrameMeta in scrcpy 1.25.
+fn read_packet(r: &mut impl Read) -> std::io::Result<(bool, Vec<u8>)> {
+    let mut head = [0u8; 12];
+    r.read_exact(&mut head)?;
+    let flags = u64::from_be_bytes(head[..8].try_into().unwrap());
+    let len = u32::from_be_bytes(head[8..].try_into().unwrap()) as usize;
+    if len > 16 << 20 {
+        return Err(std::io::Error::other("a video packet over 16 MB: the stream is out of step"));
+    }
+    let mut packet = vec![0; len];
+    r.read_exact(&mut packet)?;
+    Ok((flags >> 63 == 1, packet))
+}
+
 fn find_jar() -> Result<String, String> {
     let mut candidates: Vec<PathBuf> = vec![];
     if let Some(p) = ferry::guard::env_var("FERRY_SCRCPY_SERVER") {
@@ -258,7 +242,7 @@ pub(crate) fn adb(args: &[&str]) -> Result<(), String> {
 static PHONE: Mutex<String> = Mutex::new(String::new());
 
 pub(crate) fn adb_command() -> Command {
-    let mut c = Command::new("adb");
+    let mut c = ferry::adb::adb();
     let serial = PHONE.lock().unwrap().clone();
     if !serial.is_empty() {
         c.args(["-s", &serial]);
@@ -277,7 +261,7 @@ pub fn usb_phone() -> bool {
     if ferry::guard::env_var("FERRY_NO_USB").is_some() {
         return false; // for testing the Direct path with the cable still plugged in
     }
-    let listing = output_within(Command::new("adb").arg("devices"), Duration::from_secs(5)).map(|o| String::from_utf8_lossy(&o.stdout).into_owned()).unwrap_or_default();
+    let listing = output_within(ferry::adb::adb().arg("devices"), Duration::from_secs(5)).map(|o| String::from_utf8_lossy(&o.stdout).into_owned()).unwrap_or_default();
     let found = pick(&listing);
     *PHONE.lock().unwrap() = found.clone().unwrap_or_default();
     found.is_some()
@@ -288,15 +272,15 @@ pub fn usb_phone() -> bool {
 /// ponytail: a fixed address; if the router gives the phone a new one, set it up again over the cable.
 pub fn reach_wireless(home: &std::path::Path) {
     if let Ok(address) = std::fs::read_to_string(home.join("WIRELESS_ADB")) {
-        let _ = output_within(Command::new("adb").args(["connect", address.trim()]), Duration::from_secs(4));
+        let _ = output_within(ferry::adb::adb().args(["connect", address.trim()]), Duration::from_secs(4));
     }
 }
 
 /// Turns the fast Wi-Fi mode off: the phone stops listening and Ferry stops knocking.
 pub fn wireless_off(home: &std::path::Path) -> Result<(), String> {
     if let Ok(address) = std::fs::read_to_string(home.join("WIRELESS_ADB")) {
-        let _ = output_within(Command::new("adb").args(["connect", address.trim()]), Duration::from_secs(4));
-        let out = output_within(Command::new("adb").args(["-s", address.trim(), "usb"]), Duration::from_secs(10)).map_err(|e| e.to_string())?;
+        let _ = output_within(ferry::adb::adb().args(["connect", address.trim()]), Duration::from_secs(4));
+        let out = output_within(ferry::adb::adb().args(["-s", address.trim(), "usb"]), Duration::from_secs(10)).map_err(|e| e.to_string())?;
         let _ = std::fs::remove_file(home.join("WIRELESS_ADB"));
         if !out.status.success() {
             return Err("Ferry no longer uses it, but the phone did not answer: restart the phone to switch wireless debugging off.".into());
@@ -331,7 +315,7 @@ impl Stream {
         let server = adb_command()
             .args(["shell", &format!(
                 "CLASSPATH={REMOTE_JAR} app_process / com.genymobile.scrcpy.Server {VERSION} log_level=warn max_size=1280 \
-                 bit_rate=8000000 max_fps=60 tunnel_forward=true send_frame_meta=false control=true \
+                 bit_rate=8000000 max_fps=60 tunnel_forward=true send_frame_meta=true control=true \
                  clipboard_autosync=false cleanup=false"
             )])
             .stdout(Stdio::null())
@@ -373,19 +357,28 @@ impl Stream {
         }
 
         let (alive, stats) = (Arc::new(AtomicBool::new(true)), Arc::new(Stats::default()));
-        let (ffmpeg, mut to_ffmpeg) = decoder(w, h, frames, stats.clone(), alive.clone(), ctx)?;
+        let mut to_decoder = LinkDecoder::start(frames, stats.clone(), ctx);
+        let (reader_stats, reader_alive) = (stats.clone(), alive.clone());
         thread::spawn(move || {
-            let mut buf = [0u8; 65536];
-            while let Ok(n) = video.read(&mut buf) {
-                if n == 0 || to_ffmpeg.write_all(&buf[..n]).is_err() {
+            // The codec settings (SPS/PPS) come as their own packet; they go in front of the next picture.
+            let mut config = Vec::new();
+            while let Ok((is_config, packet)) = read_packet(&mut video) {
+                if is_config {
+                    config = packet;
+                    continue;
+                }
+                reader_stats.arrived();
+                let picture = if config.is_empty() { packet } else { [std::mem::take(&mut config), packet].concat() };
+                if to_decoder.write_all(&picture).is_err() {
                     break;
                 }
             }
+            reader_alive.store(false, Ordering::Relaxed);
         });
         let mut s = Stream::new(Via::Usb, (w, h), alive, stats);
         s.wireless = PHONE.lock().unwrap().contains(':');
         s.control = Some(Mutex::new(control));
-        s.children = Mutex::new(vec![server, ffmpeg]);
+        s.children = Mutex::new(vec![server]);
         Ok(Arc::new(s))
     }
 
@@ -736,8 +729,24 @@ impl Drop for Stream {
 
 #[cfg(test)]
 mod decoder_tests {
-    /// Every whole picture fed in comes out at once, none held back (the ffmpeg program held two). Needs ffmpeg to make
-    /// a test video; skipped without it.
+    /// Packets from the scrcpy server come apart at the right places, codec settings marked as such.
+    #[test]
+    fn scrcpy_packets_come_apart() {
+        let mut wire = vec![];
+        for (flags, body) in [(1u64 << 63, &b"sps"[..]), (1u64 << 62 | 5, &b"picture one"[..]), (6, &b""[..])] {
+            wire.extend(flags.to_be_bytes());
+            wire.extend((body.len() as u32).to_be_bytes());
+            wire.extend(body);
+        }
+        let mut r = &wire[..];
+        assert_eq!(super::read_packet(&mut r).unwrap(), (true, b"sps".to_vec()));
+        assert_eq!(super::read_packet(&mut r).unwrap(), (false, b"picture one".to_vec()));
+        assert_eq!(super::read_packet(&mut r).unwrap(), (false, vec![]));
+        assert!(super::read_packet(&mut r).is_err(), "the end of the stream ends reading");
+    }
+
+    /// Every whole picture fed in comes out at once, none held back (the ffmpeg program held two), which is why the USB
+    /// path decodes inside Ferry too. Needs ffmpeg to make a test video; skipped without it.
     #[test]
     fn each_picture_comes_out_at_once() {
         let Ok(out) = std::process::Command::new("ffmpeg")

@@ -8,6 +8,7 @@ dist="$root/dist"
 stage=$(mktemp -d)
 mkdir -p "$dist"
 cp "$root/desktop/target/release/ferry-desktop" "$root/engine/target/release/ferry" "$root/desktop/assets/icon-256.png" "$root/desktop/install-linux.sh" "$stage/"
+sh "$root/desktop/fetch-extras.sh" "$stage" linux
 installer="$dist/ferry-linux-$(uname -m).run"
 cat > "$installer" <<'EOF'
 #!/bin/sh

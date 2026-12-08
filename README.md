@@ -78,34 +78,33 @@ adb install ferry-android.apk
 ### 2. On your computer
 
 <details open>
-<summary><b>🐧 Linux</b> (x86_64, no root needed)</summary>
+<summary><b>🪟 Windows</b> (10 and 11)</summary>
 
-```bash
-curl -fLO https://github.com/Vecnasurvivor/ferry/releases/latest/download/ferry-linux-x86_64.run
-sh ferry-linux-x86_64.run
+Open **PowerShell** (Start menu, type *PowerShell*) and paste:
+
+```powershell
+irm https://raw.githubusercontent.com/Vecnasurvivor/ferry/main/install.ps1 | iex
 ```
 
-Ferry is now in your app menu. To remove it: `sh ferry-linux-x86_64.run --uninstall`.
+Ferry opens and is in your Start menu. Run the same line again to update; remove it from *Settings > Apps* like any app.
+
+- **Firewall**: when Windows asks, allow Ferry on *Private networks*. The phone connects to your computer over Wi-Fi.
+- Rather click than paste? Download [`ferry-windows-x86_64.zip`](https://github.com/Vecnasurvivor/ferry/releases/latest/download/ferry-windows-x86_64.zip), unzip it and double-click `ferry-desktop.exe`. Windows may say *"Windows protected your PC"*: click *More info*, then *Run anyway* (test builds aren't signed yet).
 
 </details>
 
 <details open>
-<summary><b>🪟 Windows</b> (10 and 11, x86_64)</summary>
+<summary><b>🐧 Linux</b> (x86_64, no root needed)</summary>
 
-In PowerShell:
-
-```powershell
-Invoke-WebRequest https://github.com/Vecnasurvivor/ferry/releases/latest/download/ferry-windows-x86_64.zip -OutFile ferry.zip
-Expand-Archive ferry.zip "$env:LOCALAPPDATA\Ferry"
-& "$env:LOCALAPPDATA\Ferry\ferry-desktop.exe"
+```bash
+curl -fsSL https://raw.githubusercontent.com/Vecnasurvivor/ferry/main/install.sh | sh
 ```
 
-Or download the zip, unzip it anywhere and double-click `ferry-desktop.exe`.
-
-- **"Windows protected your PC"**: click *More info*, then *Run anyway*. Test builds aren't signed yet.
-- **Firewall**: when Windows asks, allow Ferry on *Private networks*. The phone connects to your computer over Wi-Fi.
+Ferry is now in your app menu. Run it again to update. To remove it: `sh ~/.local/share/ferry-app/install-linux.sh --uninstall`.
 
 </details>
+
+**USB cable (optional, about 50 fps):** turn on *USB debugging* on the phone (*Settings > About phone*, tap *Build number* 7 times, then *Developer options > USB debugging*) and plug it in. Ferry brings its own adb, nothing else to install. Some Windows PCs need the phone maker's USB driver.
 
 ### 3. Connect them (once)
 
@@ -181,7 +180,7 @@ More: [architecture](docs/architecture.md) · [MCP server](docs/mcp.md) · [Andr
 | Texts, calls, photos, files, clipboard, notifications | ✅ | 🧪 | |
 | AI agents on the phone (MCP) | ✅ | 🧪 | |
 | Anywhere (over mobile data) | 🧪 | 🧪 | beta |
-| USB cable mode (about 50 fps) | ✅ | — | needs `adb`, `ffmpeg` and scrcpy's server |
+| USB cable mode (about 50 fps) | ✅ | 🧪 | adb and scrcpy's server come with Ferry |
 | Call sound on the computer (Bluetooth) | 🧪 | — | |
 | Agents using the computer itself | ✅ | — | needs uinput |
 

@@ -18,7 +18,7 @@ Your phone's screen, live, in the Ferry window.
 
 The first time you open the screen, Android asks to allow screen sharing. Android requires that, and it's a one-time tap if you want (see [SECURITY.md](../SECURITY.md#smooth-video-without-asking-off-unless-you-allow-it)).
 
-**Limits:** USB mode (about 50 fps) needs `adb`, `ffmpeg` and scrcpy's server, Linux only for now. Over Wi-Fi, speed depends on your network.
+**Limits:** USB mode (about 50 fps) needs USB debugging on the phone; adb and scrcpy's server come with Ferry. Phone sound over the cable plays on Linux only for now. Over Wi-Fi, speed depends on your network.
 
 ## Connecting
 
