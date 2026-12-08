@@ -69,6 +69,10 @@ Ferry has two parts, the **phone app** and the **computer app**. Get both from t
 
 Download **`ferry-android.apk`** on the phone and open it. Android asks whether your browser or file manager may install apps: allow it for this file.
 
+- **Samsung: "Unknown app blocked" by Auto Blocker?** Go to *Settings > Security and privacy > Auto Blocker*, switch it off, install Ferry, then switch it back on. Ferry keeps working.
+- **Chrome says the file may be harmful?** Chrome says that about every app that isn't from the Play Store. Tap *Download anyway*.
+- **Android 13+: the Accessibility switch is greyed out ("Restricted setting")?** Open Ferry's *App info*, tap ⋮ at the top right, then *Allow restricted settings*. The Ferry app shows a button for this.
+
 Or from a computer with `adb`:
 
 ```bash

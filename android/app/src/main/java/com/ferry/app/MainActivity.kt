@@ -248,6 +248,13 @@ class MainActivity : Activity() {
                 addView(Ui.space(this@MainActivity, 8))
                 addView(Ui.text(this@MainActivity, "Turn on Ferry under Installed apps in Accessibility settings. Without it, the computer can see your screen but not tap.", 13.5f, Ui.INK3))
                 addView(Ui.button(this@MainActivity, "Open Accessibility settings", Ui.Kind.SECONDARY) { startActivity(accessibilityIntent(this@MainActivity)) })
+                if (android.os.Build.VERSION.SDK_INT >= 33) { // Android blocks this for apps installed from a download until you allow it
+                    addView(Ui.space(this@MainActivity, 8))
+                    addView(Ui.text(this@MainActivity, "Greyed out, with \"Restricted setting\"? Open Ferry's App info, tap ⋮ at the top right, then \"Allow restricted settings\", and try again.", 13.5f, Ui.INK3))
+                    addView(Ui.button(this@MainActivity, "Open App info", Ui.Kind.SECONDARY) {
+                        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:$packageName")))
+                    })
+                }
             })
         }
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Makes the files you can hand over, in dist/: a one-file Linux installer (no root needed) and the Android app.
 # Build first: engine/ and desktop/ with cargo, android/ with gradle.
-# ponytail: the installer runs on this kind of Linux or newer; the APK is the debug build (a release build needs a signing key).
+# ponytail: the installer runs on this kind of Linux or newer; the APK is the release build, signed with the key set in ~/.gradle/gradle.properties.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 dist="$root/dist"
@@ -24,5 +24,5 @@ EOF
 tar cz -C "$stage" . >> "$installer"
 chmod +x "$installer"
 rm -rf "$stage"
-cp "$root/android/app/build/outputs/apk/debug/app-debug.apk" "$dist/ferry-android.apk"
+cp "$root/android/app/build/outputs/apk/release/app-release.apk" "$dist/ferry-android.apk"
 ls -lh "$dist"

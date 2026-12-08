@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (2026-12-08): easier installs
+
+- **Phone app is now signed** with Ferry's own release key. If you have 0.1.0, uninstall it once and install this one; updates go on top after that.
+- **Install help on the phone**: Samsung's Auto Blocker, Chrome's download warning, and Android 13's "Restricted setting" for Accessibility are explained in the README, and the app has an *Open App info* button for the last one.
+- **One-line install** on Windows (PowerShell) and Linux (curl). Windows gets a Start menu entry and an Uninstall button in *Settings > Apps*.
+- **USB cable mode on Windows** (being tested): Ferry ships its own adb and scrcpy server, and decodes the video itself, so nothing else needs installing. It uses your own adb if you already have one.
+
 ## 0.1.0 (2026-12-08): first test release
 
 The first version other people can install. Built over a few weeks and used every day on one phone before going out.
