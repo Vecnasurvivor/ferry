@@ -181,14 +181,24 @@ impl PairView {
                 theme::glass_frame().fill(crate::theme::sheen(235)).show(ui, |ui| {
                     ui.set_width(540.0);
                     ui.horizontal(|ui| {
-                        switch_pill(ui, &mut self.scope, &[(Where::SameWifi, "Same Wi-Fi", true), (Where::Anywhere, "Anywhere", false)]);
+                        switch_pill(ui, &mut self.scope, &[(Where::SameWifi, "Same Wi-Fi", true), (Where::Anywhere, "Anywhere", true)]);
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             switch_pill(ui, &mut self.tab, &[(Tab::Code, "Enter code", true), (Tab::Qr, "Scan QR", true)]);
                         });
                     });
                     ui.add_space(14.0);
                     ui.vertical_centered(|ui| {
-                        if self.tab == Tab::Qr {
+                        if self.scope == Where::Anywhere {
+                            // ponytail: the first pairing needs the same network (the QR code carries a local address);
+                            // pairing over the internet from the start would need the computer's iroh key in the QR code.
+                            ui.label(theme::bold("Anywhere is already on", 20.0).color(ink()));
+                            ui.add_space(6.0);
+                            ui.label(theme::muted("Pair once on the same Wi-Fi. After that your phone reaches this computer from any network, mobile data included, end-to-end encrypted. It is in beta."));
+                            ui.add_space(10.0);
+                            if theme::primary(ui, "Pair on the same Wi-Fi").clicked() {
+                                self.scope = Where::SameWifi;
+                            }
+                        } else if self.tab == Tab::Qr {
                             self.qr_side(ui, &ctx, hub);
                         } else {
                             self.code_side(ui, hub);
