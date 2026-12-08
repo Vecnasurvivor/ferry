@@ -15,7 +15,7 @@ No cable, no account, no cloud. And when you want, let your AI agents use the ph
 ![Platforms](https://img.shields.io/badge/runs%20on-Linux%20%C2%B7%20Windows%20%C2%B7%20Android%2011%2B-11151C)
 ![Made with Rust and Kotlin](https://img.shields.io/badge/made%20with-Rust%20%2B%20Kotlin-11151C)
 
-[**Download**](#install) · [**Features**](docs/features.md) · [**For AI agents**](#let-ai-agents-use-your-phone) · [**How it works**](#how-it-works) · [**Docs**](docs/README.md)
+[**Website**](https://getferry.vercel.app) · [**Download**](#install) · [**Features**](docs/features.md) · [**For AI agents**](#let-ai-agents-use-your-phone) · [**How it works**](#how-it-works) · [**Docs**](docs/README.md)
 
 <img src="docs/images/pair.png" alt="Ferry on the computer: scan a QR code with your phone and you are connected" width="820">
 

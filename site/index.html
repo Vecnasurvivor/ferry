@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry: your Android phone on your computer, for you and your AI agents</title>
+<meta name="description" content="See and control your Android phone from Windows or Linux. Texts, calls, photos and files, over Wi-Fi or a cable. Let AI agents like Claude Code use it too, with you in charge. Free and open source.">
+<link rel="canonical" href="https://getferry.vercel.app/">
+<meta property="og:title" content="Ferry: your Android phone on your computer">
+<meta property="og:description" content="Control your phone from your laptop, and let your AI agents use it, safely. Free and open source.">
+<meta property="og:image" content="https://getferry.vercel.app/img/pair.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/ferry-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#get">Skip to download</a>
+
+<header class="top">
+  <a href="/" class="brand" aria-label="Ferry home"><img src="/img/ferry-logo-horizontal.svg" alt="Ferry" width="132" height="32"></a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#agents">For AI agents</a>
+    <a href="https://github.com/Vecnasurvivor/ferry">GitHub</a>
+    <a class="btn btn-small" href="#get">Download</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Free and open source · Android, Windows and Linux</p>
+    <h1>Your Android phone,<br>on your computer.</h1>
+    <p class="lede">See and control your phone from your laptop. Read and send texts, take calls, grab photos, move files. No account, no cloud. And when you want, your AI agents can use the phone too, with you holding the leash.</p>
+    <div class="cta">
+      <a class="btn" id="hero-download" href="#get">Download Ferry</a>
+      <a class="btn btn-quiet" href="https://github.com/Vecnasurvivor/ferry">View on GitHub</a>
+    </div>
+    <figure class="shot">
+      <img src="/img/pair.png" alt="Ferry on the computer: a QR code to scan with the phone, and three short steps" width="1280" height="600">
+    </figure>
+  </section>
+
+  <div class="crossing" aria-hidden="true"><span></span></div>
+
+  <section id="get" class="get">
+    <h2>Get Ferry</h2>
+    <p class="sub">Ferry has two parts: the app on your computer and the app on your phone. Install both, then scan a QR code once.</p>
+
+    <div class="desk">
+      <article class="card">
+        <h3>Windows</h3>
+        <p class="muted">For your computer. Windows 10 and 11, no admin needed.</p>
+        <a class="btn" href="https://github.com/Vecnasurvivor/ferry/releases/latest/download/Ferry-Setup.exe">Download for Windows</a>
+        <p class="muted small">Windows may say "Windows protected your PC": click <i>More info</i>, then <i>Run anyway</i>. Ferry isn't signed with a paid certificate yet.</p>
+        <p class="muted small">When Windows Firewall asks, allow Ferry on <i>Private networks</i>: the phone connects to your computer over Wi-Fi.</p>
+        <details>
+          <summary>Or install with one line, no warnings</summary>
+          <p class="muted">Open PowerShell and paste:</p>
+          <div class="cmd"><code>irm https://raw.githubusercontent.com/Vecnasurvivor/ferry/main/install.ps1 | iex</code><button class="copy" type="button">Copy</button></div>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>Android</h3>
+        <p class="muted">For your phone. Android 11 or newer.</p>
+        <a class="btn" href="https://github.com/Vecnasurvivor/ferry/releases/latest/download/ferry-android.apk">Download for Android</a>
+        <p class="muted small">On a computer right now? Open <b>getferry.vercel.app</b> on your phone, or let the computer app install it over USB.</p>
+        <details>
+          <summary>The phone warns or blocks it?</summary>
+          <ul>
+            <li><b>Chrome says the file may be harmful:</b> it says that about every app that isn't from the Play Store. Tap <i>Download anyway</i>.</li>
+            <li><b>Samsung: "Unknown app blocked" by Auto Blocker:</b> go to <i>Settings › Security and privacy › Auto Blocker</i>, switch it off, install Ferry, then switch it back on.</li>
+            <li><b>Android 13+: the Accessibility switch is greyed out:</b> open Ferry's <i>App info</i>, tap ⋮ at the top right, then <i>Allow restricted settings</i>. The Ferry app shows a button for this.</li>
+          </ul>
+        </details>
+      </article>
+    </div>
+
+    <div class="linux" id="linux">
+      <div>
+        <h3>On Linux?</h3>
+        <p class="muted small">x86_64, no root needed. Paste this in a terminal; it adds Ferry to your app menu. Or download <a href="https://github.com/Vecnasurvivor/ferry/releases/latest/download/ferry-linux-x86_64.run">ferry-linux-x86_64.run</a> and run <code>sh ferry-linux-x86_64.run</code>.</p>
+      </div>
+      <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/Vecnasurvivor/ferry/main/install.sh | sh</code><button class="copy" type="button">Copy</button></div>
+    </div>
+
+    <ol class="steps">
+      <li><b>Open Ferry on the phone</b> and follow its cards: turn on Ferry in Accessibility, then allow what you want to use.</li>
+      <li><b>On the computer, click Pair a phone.</b> A QR code appears.</li>
+      <li><b>On the phone, tap Scan QR code</b>, point it at the screen and tap Allow. Done: from now on they find each other by themselves.</li>
+    </ol>
+  </section>
+
+  <div class="crossing" aria-hidden="true"><span></span></div>
+
+  <section id="features" class="features">
+    <h2>Everything on the phone, from the laptop</h2>
+    <div class="grid">
+      <div><h3>See it and use it</h3><p>Your phone's screen in a window. Click to tap, scroll, type with your keyboard. Over Wi-Fi with no cable, or plug in for about 50 frames a second.</p></div>
+      <div><h3>Texts and calls</h3><p>Read and send texts, see who's calling, answer, call back or hang up, without picking up the phone.</p></div>
+      <div><h3>Photos and files</h3><p>Browse your phone's photos and drag files either way. Copy on one, paste on the other.</p></div>
+      <div><h3>Notifications</h3><p>Your phone's notifications show up on the computer, so the phone can stay in your bag.</p></div>
+      <div><h3>From anywhere <span class="tag">beta</span></h3><p>Pair once at home. After that the phone reaches your computer over any network, mobile data included, end-to-end encrypted.</p></div>
+      <div><h3>Yours alone</h3><p>No account and no cloud. The link between your phone and computer is encrypted, and the code is open for anyone to read.</p></div>
+    </div>
+  </section>
+
+  <div class="crossing" aria-hidden="true"><span></span></div>
+
+  <section id="agents" class="agents">
+    <div class="split">
+      <div>
+        <h2>Let your AI agents use the phone, safely</h2>
+        <p>Ferry speaks MCP, so Claude Code, Codex and other agents can read the screen, tap, type and open apps on your phone. Open the <b>Agents</b> tab and click <b>Connect Claude Code</b>, or add it yourself:</p>
+        <div class="cmd"><code>claude mcp add ferry -- ~/.local/share/ferry-app/ferry</code><button class="copy" type="button">Copy</button></div>
+        <p class="muted small">That's for Linux. On Windows (PowerShell): <code>claude mcp add ferry -- "$env:LOCALAPPDATA\Ferry\ferry.exe"</code></p>
+        <ul class="checks">
+          <li><b>Pause all agents</b> with one switch, on the phone or the computer.</li>
+          <li><b>Protected apps</b> like your bank: agents can't see or touch them.</li>
+          <li><b>Read-only mode</b> and a pause before each tap, if you want to watch.</li>
+          <li><b>Every action is logged</b>, so you can see what an agent did.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="/img/agents-safety.png" alt="The Agents tab in Ferry: pause all agents, read-only mode, a pause before each tap, and the switch that lets agents use this computer" width="1280" height="800" loading="lazy">
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="/img/ferry-mark.svg" alt="" width="28" height="28">
+  <p>Ferry is free and open source (MIT), made by Minh. It builds on scrcpy, adb and other open projects: see the <a href="https://github.com/Vecnasurvivor/ferry/blob/main/THIRD_PARTY_NOTICES.md">credits</a>.</p>
+  <p><a href="https://github.com/Vecnasurvivor/ferry">GitHub</a> · <a href="https://github.com/Vecnasurvivor/ferry/blob/main/docs/features.md">Full feature guide</a> · <a href="https://github.com/Vecnasurvivor/ferry/issues">Report a problem</a> · This site sets no cookies and has no tracking; Vercel, which hosts it, keeps ordinary server logs.</p>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

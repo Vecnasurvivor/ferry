@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-12-08): Windows catches up, and a website
+
+- **Website**: [getferry.vercel.app](https://getferry.vercel.app), with separate Windows, Android and Linux downloads.
+- **Agents can use a Windows computer** (Agents tab, off by default): screenshots of the main screen, mouse and keyboard, tested on Windows in CI.
+- **The phone app offers the computer app**: with no computer paired yet, it shows the website and a button to send yourself the link.
+
 ## 0.2.2 (2026-12-08)
 
 - The *Anywhere* switch on the pairing screen works now: it explains that Anywhere turns on by itself once a phone is paired on the same Wi-Fi.

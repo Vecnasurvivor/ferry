@@ -22,7 +22,7 @@ import java.util.Locale
  * android-share, android-permissions, android-activity). Share is an empty state until Phase 3.
  */
 /** Where people get the computer app. */
-const val COMPUTER_DOWNLOAD = "github.com/Vecnasurvivor/ferry"
+const val COMPUTER_DOWNLOAD = "getferry.vercel.app"
 
 class MainActivity : Activity() {
 
