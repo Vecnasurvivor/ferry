@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128"><style> :root { color-scheme: light; } text { font-family: Inter, 'Arial', sans-serif; } </style><g fill="#0A63E8">
+ <path fill-rule="evenodd" clip-rule="evenodd" d="M24 17h13a5 5 0 0 1 5 5v25H19V22a5 5 0 0 1 5-5Zm67 0h13a5 5 0 0 1 5 5v25H86V22a5 5 0 0 1 5-5Z"/>
+ <path fill-rule="evenodd" clip-rule="evenodd" d="M12 86C24.8 55.8 43.1 40 64 40s39.2 15.8 52 46H12Zm18.5-7H97.5C88.6 64.8 77.4 57 64 57s-24.6 7.8-33.5 22Z"/>
+ <path d="M42 87c6.6-7.4 14-11 22-11s15.4 3.6 22 11H42Z" opacity=".72"/>
+</g></svg>

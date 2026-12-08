@@ -1,0 +1,14 @@
+node_modules/
+engine/target/
+desktop/target/
+android/.gradle/
+android/build/
+android/app/build/
+*.apk
+local.properties
+actions.log
+STOP
+.env
+dist/
+tunnel/target/
+android/app/src/main/jniLibs/

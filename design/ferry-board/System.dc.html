@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design system</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.sw-blk{height:56px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(17,21,28,.08)}
+.ic-cell{display:flex;flex-direction:column;align-items:center;gap:6px}
+</style>
+</helmet>
+<div class="wall" style="width: 1280px; height: 1300px; padding: 64px; display: flex; flex-direction: column; gap: 28px; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div class="t-h1">Design system</div>
+<div style="display: flex; gap: 8px"><span class="chip chip-blue">Light glass</span><span class="chip">Inter + JetBrains Mono</span><span class="chip">Tokens in a CSS file</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+
+<div class="glass pad" style="display: flex; flex-direction: column; gap: 14px">
+<div class="t-cap">Color · four roles</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="sw-blk" style="background: #0A63E8"></div><div><div class="t-h3">Blue</div><div class="t-xs">You, primary action</div><div class="t-xs mono">#0A63E8</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="sw-blk" style="background: #FF8A1F"></div><div><div class="t-h3">Orange</div><div class="t-xs">The agent</div><div class="t-xs mono">#FF8A1F</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="sw-blk" style="background: #0B7A52"></div><div><div class="t-h3">Green</div><div class="t-xs">Connected, allowed</div><div class="t-xs mono">#0B7A52</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="sw-blk" style="background: #D92D20"></div><div><div class="t-h3">Red</div><div class="t-xs">Stop, deny, block</div><div class="t-xs mono">#D92D20</div></div></div>
+</div>
+<div class="t-cap" style="margin-top: 4px">Text</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div class="glass-3" style="padding: 12px 14px"><div style="font: 600 22px/26px var(--f-ui); color: #11151C">Aa</div><div class="t-xs mono">#11151C · primary</div></div>
+<div class="glass-3" style="padding: 12px 14px"><div style="font: 600 22px/26px var(--f-ui); color: #3A4250">Aa</div><div class="t-xs mono">#3A4250 · body</div></div>
+<div class="glass-3" style="padding: 12px 14px"><div style="font: 600 22px/26px var(--f-ui); color: #4F5866">Aa</div><div class="t-xs mono">#4F5866 · quiet</div></div>
+</div>
+</div>
+
+<div class="glass pad" style="display: flex; flex-direction: column; gap: 12px">
+<div class="t-cap">Type · Inter, with JetBrains Mono for codes</div>
+<div style="display: flex; align-items: baseline; gap: 16px"><div class="t-xs nowrap" style="width: 84px; flex: none">Hero 56/58</div><div class="t-hero" style="font-size: 44px; line-height: 48px">Stay in charge</div></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><div class="t-xs nowrap" style="width: 84px; flex: none">H1 30/36</div><div class="t-h1">Pair a phone</div></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><div class="t-xs nowrap" style="width: 84px; flex: none">H2 21/28</div><div class="t-h2">Live view</div></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><div class="t-xs nowrap" style="width: 84px; flex: none">H3 15/20</div><div class="t-h3">Claude Code is typing</div></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><div class="t-xs nowrap" style="width: 84px; flex: none">Body 14/21</div><div class="t-body">Waiting for your approval.</div></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><div class="t-xs nowrap" style="width: 84px; flex: none">Small 13/18</div><div class="t-sm">Last seen two minutes ago</div></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><div class="t-xs nowrap" style="width: 84px; flex: none">Caption</div><div class="t-cap">Activity</div></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><div class="t-xs nowrap" style="width: 84px; flex: none">Mono 15</div><div class="mono" style="font-size: 18px; font-weight: 500">192.168.1.42 : 8765 &nbsp; KQ7M 2XD9</div></div>
+</div>
+
+<div class="glass pad" style="display: flex; flex-direction: column; gap: 12px">
+<div class="t-cap">Glass · three depths, only over the wallpaper</div>
+<div class="wall" style="position: relative; height: 150px; border-radius: 18px; overflow: hidden">
+<div style="position: absolute; left: 44px; top: 18px; width: 92px; height: 92px; border-radius: 50%; background: #FF8A1F"></div>
+<div style="position: absolute; left: 330px; top: 46px; width: 110px; height: 110px; border-radius: 50%; background: #0A63E8"></div>
+<div style="position: absolute; inset: 0; padding: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch">
+<div class="glass" style="padding: 12px 14px; border-radius: 16px"><div class="t-h3">Glass</div><div class="t-xs">58% white, blur 28, saturate 170%. Cards, sidebar.</div></div>
+<div class="glass-2" style="padding: 12px 14px; border-radius: 16px"><div class="t-h3">Strong</div><div class="t-xs">78% white, blur 36. Sheets, long text.</div></div>
+<div class="glass-3" style="padding: 12px 14px; border-radius: 16px"><div class="t-h3">Faint</div><div class="t-xs">36% white, blur 24. Chips on glass.</div></div>
+</div>
+</div>
+<div class="t-sm">Never stack more than two glass layers. Text on glass stays at 4.5:1 or better. On Android 11 and older, and whenever blur is off, swap to the strong fill with no blur.</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="glass pad" style="display: flex; flex-direction: column; gap: 16px">
+<div class="t-cap">Components</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button class="btn btn-primary" type="button">Pair phone</button>
+<button class="btn btn-agent" type="button">Take over</button>
+<button class="btn" type="button">Cancel</button>
+<button class="btn btn-quiet" type="button">Learn more</button>
+<button class="btn btn-danger" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"></rect></svg>Stop agent</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="chip chip-green"><span class="dot dot-green"></span>Connected</span>
+<span class="chip chip-agent"><span class="dot dot-agent dot-live"></span>Agent acting</span>
+<span class="chip chip-blue">You</span>
+<span class="chip chip-red">Blocked</span>
+<span class="chip">Idle</span>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 14px">
+<div class="field grow"><label for="sys-addr">Phone address</label><input id="sys-addr" class="input mono" value="192.168.1.42:8765"></div>
+</div>
+<div class="pin"><span class="cell on" style="max-width: none; font-size: 20px">KQ7M</span><span class="cell" style="max-width: none; font-size: 20px">2XD9</span><span class="cell" style="max-width: none; font-size: 20px">WB4R</span><span class="cell" style="max-width: none; font-size: 20px">N6HT</span></div>
+<div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<button class="sw on" type="button" role="switch" aria-checked="true" aria-label="Example switch on"></button>
+<button class="sw" type="button" role="switch" aria-checked="false" aria-label="Example switch off"></button>
+<div class="seg"><button class="on-allow" type="button">Allow</button><button type="button">Ask</button><button type="button">Block</button></div>
+</div>
+<div class="glass-3" style="padding: 4px 0; border-radius: 16px">
+<div class="li"><div class="tile tile-agent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><circle cx="12" cy="12" r="8"></circle></svg></div><div class="grow"><div class="t-h3">Tapped “Sam”</div><div class="t-xs">Messages · 10:42:05</div></div><span class="chip chip-green">Done</span></div>
+<div class="li"><div class="tile tile-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg></div><div class="grow"><div class="t-h3">Send message</div><div class="t-xs">Waiting for approval</div></div><span class="chip chip-agent">Ask</span></div>
+</div>
+</div>
+
+<div class="glass pad" style="display: flex; flex-direction: column; gap: 14px">
+<div class="t-cap">Icons · 24 grid, 1.8 stroke, round caps</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px 6px">
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></div><div class="t-xs">Phone</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></div><div class="t-xs">Computer</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg></div><div class="t-xs">Shield</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5l14 7-6 2-2 6z"></path></svg></div><div class="t-xs">Pointer</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div class="t-xs">Eye</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"></rect></svg></div><div class="t-xs">Stop</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></div><div class="t-xs">Check</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"></path></svg></div><div class="t-xs">Link</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></div><div class="t-xs">List</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></div><div class="t-xs">Sliders</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg></div><div class="t-xs">Terminal</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9a14 14 0 0119 0M5.5 12.5a9.5 9.5 0 0113 0M8.5 16a5 5 0 017 0M12 19.5h.01"></path></svg></div><div class="t-xs">Wi-Fi</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.5"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg></div><div class="t-xs">Lock</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"></path></svg></div><div class="t-xs">Type</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13" rx="3"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M9 6.5l1-2h4l1 2"></path></svg></div><div class="t-xs">Camera</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"></rect></svg></div><div class="t-xs">Apps</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 004 0"></path></svg></div><div class="t-xs">Bell</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"></path></svg></div><div class="t-xs">Send</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19.5z"></path></svg></div><div class="t-xs">Home</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></div><div class="t-xs">Clock</div></div>
+<div class="ic-cell"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></div><div class="t-xs">Plus</div></div>
+</div>
+</div>
+
+<div class="glass pad" style="display: flex; flex-direction: column; gap: 12px">
+<div class="t-cap">Tokens · the short version</div>
+<pre class="code" style="font-size: 12px; line-height: 19px"><span class="c-k">--blue</span>    #0A63E8   <span class="c-m">you, primary</span>
+<span class="c-k">--agent</span>   #FF8A1F   <span class="c-m">the agent</span>
+<span class="c-k">--green</span>   #0B7A52   <span class="c-m">connected, allowed</span>
+<span class="c-k">--red</span>     #D92D20   <span class="c-m">stop, deny</span>
+<span class="c-k">--tx1/2/3</span> #11151C #3A4250 #4F5866
+<span class="c-k">glass</span>     rgba(255,255,255,.58) blur 28 sat 170
+<span class="c-k">glass-2</span>   rgba(255,255,255,.78) blur 36 sat 180
+<span class="c-k">radius</span>    10 · 14 · 20 · 28
+<span class="c-k">tap size</span>  44 minimum on the phone</pre>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

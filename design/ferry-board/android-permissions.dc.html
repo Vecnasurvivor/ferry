@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Android · Permissions</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wall" style="position: relative; width: 390px; height: 844px; overflow: hidden; display: flex; flex-direction: column; padding: 56px 20px 0; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+<div class="t-h1">Permissions</div>
+<div class="t-sm">What agents may do on this phone. Your own taps are never blocked.</div>
+</div>
+<div class="glass" style="padding: 2px 0">
+<div class="li" style="padding: 11px 16px"><div class="tile tile-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 9v6M14 9v6"></path></svg></div><div class="grow"><div class="t-h3">Pause all agents</div><div class="t-xs">Every agent tool refuses until you turn this off.</div></div><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Pause all agents"></button></div>
+<div class="li" style="padding: 11px 16px"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div class="grow"><div class="t-h3">Read-only</div><div class="t-xs">Agents can look but not tap, swipe or type.</div></div><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Read-only"></button></div>
+</div>
+<div class="row" style="justify-content: space-between; padding: 6px 4px 0"><div class="t-cap">Per-action rules</div><span class="chip chip-blue">Proposed</span></div>
+<div class="glass" style="padding: 2px 0">
+<a class="li" href="android-permissions.dc.html" style="padding: 10px 16px; text-decoration: none; color: inherit"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div class="grow t-h3">Read the screen</div><span class="chip chip-green">Allow</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--tx3)"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a class="li" href="android-permissions.dc.html" style="padding: 10px 16px; text-decoration: none; color: inherit"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><circle cx="12" cy="12" r="8"></circle></svg></div><div class="grow t-h3">Tap, swipe and type</div><span class="chip chip-green">Allow</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--tx3)"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a class="li" href="android-permissions.dc.html" style="padding: 10px 16px; text-decoration: none; color: inherit"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 004 0"></path></svg></div><div class="grow t-h3">Read notifications</div><span class="chip chip-agent">Ask</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--tx3)"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a class="li" href="android-permissions.dc.html" style="padding: 10px 16px; text-decoration: none; color: inherit"><div class="tile tile-agent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"></path></svg></div><div class="grow t-h3">Send messages and calls</div><span class="chip chip-agent">Ask</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--tx3)"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a class="li" href="android-permissions.dc.html" style="padding: 10px 16px; text-decoration: none; color: inherit"><div class="tile tile-agent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"></path></svg></div><div class="grow t-h3">Files and photos</div><span class="chip chip-red">Block</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--tx3)"><path d="M9 6l6 6-6 6"></path></svg></a>
+</div>
+<a class="glass row" href="android-permissions.dc.html" style="gap: 12px; padding: 10px 16px; border-radius: 20px; text-decoration: none; color: inherit"><div class="tile tile-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.5"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg></div><div class="grow"><div class="t-h3">Allowed sensitive apps</div><div class="t-xs">Banking and password apps are blocked</div></div><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--tx3)"><path d="M9 6l6 6-6 6"></path></svg></a>
+<nav class="tabbar glass" aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 20px">
+<a class="tab" href="android-home.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19.5z"></path></svg>Home</a>
+<a class="tab" href="android-share.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12M15 3l4 4-4 4M17 17H5M9 13l-4 4 4 4"></path></svg>Share</a>
+<a class="tab on" href="android-permissions.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg>Permissions</a>
+<a class="tab" href="android-activity.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Activity</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

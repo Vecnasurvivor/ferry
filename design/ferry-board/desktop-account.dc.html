@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop · Account</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:14px;border:0;background:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(31,41,70,.16);color:var(--tx1);font:600 15px/1 var(--f-ui);cursor:pointer;text-decoration:none;width:100%;box-sizing:border-box}
+.or{display:flex;align-items:center;gap:12px;color:var(--tx3);font:500 13px/16px var(--f-ui)}
+.or:before,.or:after{content:"";flex:1;height:1px;background:rgba(17,21,28,.12)}
+</style>
+</helmet>
+<div class="wall shell">
+<div class="side">
+<div class="row" style="gap: 10px; padding: 2px 8px"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><circle cx="12" cy="14" r="1.6" fill="currentColor"></circle></svg></div><div class="t-h3" style="font-size: 17px">Ferry</div></div>
+<nav class="nav" aria-label="Main">
+<a href="desktop-control.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>Phone</a>
+<a href="desktop-share.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12M15 3l4 4-4 4M17 17H5M9 13l-4 4 4 4"></path></svg>Files and clipboard</a>
+<a href="desktop-history.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Activity</a>
+<a href="desktop-permissions.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg>Permissions</a>
+<a href="desktop-agents.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg>Connect agents</a>
+<a class="on" href="desktop-account.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1-4 4-6 7-6s6 2 7 6"></path></svg>Account</a>
+</nav>
+<div class="col" style="gap: 8px">
+<div class="t-cap" style="padding: 0 8px">Devices</div>
+<a class="dev on" href="desktop-control.dc.html"><div class="tile tile-blue" style="width: 34px; height: 34px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></div><div class="grow"><div class="t-h3">My Android phone</div><div class="row t-xs" style="gap: 6px"><span class="dot dot-green"></span>Connected</div></div></a>
+<a class="btn btn-sm" href="desktop-pair.dc.html" style="justify-content: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Pair a phone</a>
+</div>
+</div>
+<div class="main">
+<div class="topbar"><div style="flex: 1 1 320px"><div class="t-h2">Account</div><div class="t-xs">Saved history and phones follow you to any computer.</div></div></div>
+<div style="flex: 1; display: flex; flex-wrap: wrap; gap: 24px; padding: 0 32px 32px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="glass" style="padding: 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<div class="tile tile-blue" style="width: 52px; height: 52px; font: 700 20px/1 var(--f-ui)">Y</div>
+<div class="grow" style="min-width: 160px"><div class="t-h3">you@example.com</div><div class="row t-xs" style="gap: 6px"><span class="dot dot-green"></span>Signed in · history syncing</div></div>
+<button class="btn" type="button">Sign out</button>
+</div>
+<div class="glass" style="padding: 8px 0">
+<div style="padding: 14px 20px 6px" class="row"><div class="t-cap grow">Saved to your account</div><span class="chip chip-blue">Proposed</span></div>
+<div class="li"><div class="grow"><div class="t-h3">Activity history</div><div class="t-xs">Tasks, tool calls and results.</div></div><button class="sw on" type="button" role="switch" aria-checked="true" aria-label="Activity history"></button></div>
+<div class="li"><div class="grow"><div class="t-h3">Paired phones</div><div class="t-xs">Remembered on every computer.</div></div><button class="sw on" type="button" role="switch" aria-checked="true" aria-label="Paired phones"></button></div>
+<div class="li"><div class="grow"><div class="t-h3">Permission rules</div><div class="t-xs">Allow, Ask and Block choices, plus allowed apps.</div></div><button class="sw on" type="button" role="switch" aria-checked="true" aria-label="Permission rules"></button></div>
+<div class="li"><div class="grow"><div class="t-h3">Clipboard history</div><div class="t-xs">Copied text can be private, so this is off by default.</div></div><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Clipboard history"></button></div>
+<div style="padding: 12px 20px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><div class="t-sm grow">Keep activity for</div><div class="seg" role="group" aria-label="Retention"><button type="button">30 days</button><button class="on" type="button">90 days</button><button type="button">Forever</button></div></div>
+</div>
+<div class="t-xs" style="padding: 0 4px">Never uploaded: screen video, screenshots and file contents. Only the activity log is saved.</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="glass" style="padding: 8px 0">
+<div style="padding: 14px 20px 6px" class="t-cap">Signed in on</div>
+<div class="li"><div class="tile tile-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></div><div class="grow"><div class="t-h3">This computer</div><div class="t-xs">Active now</div></div><span class="chip chip-green">This one</span></div>
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></div><div class="grow"><div class="t-h3">Work laptop</div><div class="t-xs">Last seen yesterday</div></div><button class="btn btn-quiet btn-sm" type="button">Remove</button></div>
+</div>
+<div class="glass" style="padding: 8px 0">
+<div style="padding: 14px 20px 6px" class="t-cap">Phones</div>
+<div class="li"><div class="tile tile-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></div><div class="grow"><div class="t-h3">My Android phone</div><div class="row t-xs" style="gap: 6px"><span class="dot dot-green"></span>Connected</div></div><button class="btn btn-quiet btn-sm" type="button">Forget</button></div>
+</div>
+<div class="glass" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<div class="t-cap">Danger zone</div>
+<div class="row" style="gap: 12px; flex-wrap: wrap"><div class="grow t-sm" style="min-width: 180px">Delete saved history from the account. Phones and rules stay.</div><button class="btn btn-danger-soft" type="button">Delete history</button></div>
+<div class="row" style="gap: 12px; flex-wrap: wrap"><div class="grow t-sm" style="min-width: 180px">Delete the account and everything saved with it.</div><button class="btn btn-danger" type="button">Delete account</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

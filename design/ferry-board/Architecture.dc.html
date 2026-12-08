@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ferry architecture map</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.col3{display:flex;flex-direction:column;gap:14px}
+.crate{padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.crate .n{font:600 15px/20px var(--f-mono);color:var(--tx1)}
+.arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font:500 12px/16px var(--f-ui);color:var(--tx3)}
+</style>
+</helmet>
+<div class="wall" style="width: 1280px; height: 1000px; padding: 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px; overflow: hidden">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="t-cap">Architecture · proposed</div>
+<div class="t-h1">Map of the pieces</div>
+<div class="t-body" style="max-width: 900px">Three Rust crates and a thin CLI on the computer, an Android app on the phone, and one encrypted session between them. You and the agents use the same session.</div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 120px 1.35fr 150px 1fr; align-items: stretch; flex: 1; min-height: 0">
+<div class="col3" style="justify-content: center">
+<div class="t-cap">Who asks</div>
+<div class="glass crate"><div class="row" style="gap: 10px"><div class="tile tile-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></div><div class="t-h3">Desktop app</div></div><div class="t-sm">Control tab, Agent tab, files and clipboard, permissions. You drive.</div></div>
+<div class="glass crate"><div class="row" style="gap: 10px"><div class="tile tile-agent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5l14 7-6 2-2 6z"></path></svg></div><div class="t-h3">Agents</div></div><div class="t-sm">Claude Code and Codex, through MCP.</div></div>
+<div class="glass crate"><div class="row" style="gap: 10px"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg></div><div class="t-h3">Terminal</div></div><div class="t-sm">Scripts and quick commands with <span class="mono">ferry</span>.</div></div>
+</div>
+<div class="arrow"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg>commands and state<br>MCP, CLI,<br>local socket</div>
+<div class="col3" style="justify-content: center">
+<div class="t-cap">Computer · Rust</div>
+<div class="glass-2 crate" style="border: 1.5px solid rgba(255,138,31,.55)"><div class="row" style="justify-content: space-between"><span class="n">ferry-agent</span><span class="chip chip-agent">Agent-facing</span></div><div class="t-sm">Structured tools: snapshot, tap, type_text, scroll, press_key, open_app, optional frame capture. Exposed over MCP, CLI or a local socket.</div></div>
+<div class="glass-2 crate" style="border: 1.5px solid rgba(10,99,232,.45)"><div class="row" style="justify-content: space-between"><span class="n">ferry-net</span><span class="chip chip-blue">Transport</span></div><div class="t-sm">Discovery and connection, session auth after the code or QR is verified, reconnect with backoff. Two streams: video for you, UI tree for agents.</div></div>
+<div class="glass-2 crate"><div class="row" style="justify-content: space-between"><span class="n">ferry-proto</span><span class="chip">Messages</span></div><div class="t-sm">One versioned schema: pairing, heartbeat, frame and UI state, agent actions, clipboard, files, approvals, permission rules.</div></div>
+<div class="glass-3 crate" style="flex-direction: row; align-items: center; gap: 12px"><span class="n" style="font-size: 14px">ferry</span><span class="t-xs">CLI binary (clap). Talks to the local daemon that holds the phone session.</span></div>
+<div class="glass-3 crate" style="border: 1.5px dashed rgba(17,21,28,.3)"><div class="row" style="justify-content: space-between"><span class="n" style="font-size: 14px">Account service</span><span class="chip">Optional · proposed</span></div><div class="t-xs">Sign-in and saved history, paired phones and rules. Never screen video or file contents.</div></div>
+</div>
+<div class="arrow"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"></path></svg>one encrypted session<br>same Wi-Fi: direct<br>Anywhere: rendezvous<br>and relay (proposed)</div>
+<div class="col3" style="justify-content: center">
+<div class="t-cap">Phone · Android</div>
+<div class="glass crate"><div class="row" style="gap: 10px"><div class="tile tile-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></div><div class="t-h3">Ferry app</div></div><div class="t-sm">Pairing, scan QR, allow, activity, approvals.</div></div>
+<div class="glass crate"><div class="t-h3">Screen and input</div><div class="t-sm">Screen capture for the video stream. Accessibility service for the UI tree, taps and typing.</div></div>
+<div class="glass crate" style="border: 1.5px solid rgba(217,45,32,.4)"><div class="t-h3">Permission check</div><div class="t-sm">Pause all, Read-only and sensitive apps are enforced here, as the final authority.</div></div>
+<div class="t-xs">Speaks <span class="mono">ferry-proto</span> through a bridge or a schema generated from it.</div>
+</div>
+</div>
+<div class="glass" style="padding: 16px 22px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center">
+<span class="t-cap">Screens</span>
+<span class="t-sm">Pair: ferry-net and QR</span><span class="t-sm">Control tab: video stream</span><span class="t-sm">Agent tab: UI tree and actions</span><span class="t-sm">Files and clipboard: ferry-proto messages</span><span class="t-sm">Permissions and approvals: phone check</span><span class="t-sm">Account: optional history sync</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

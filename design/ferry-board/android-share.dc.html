@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Android · Share</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.bar{height:6px;border-radius:3px;background:rgba(17,21,28,.1)}
+.bar>div{height:100%;border-radius:3px;background:var(--blue)}
+</style>
+</helmet>
+<div class="wall" style="position: relative; width: 390px; height: 844px; overflow: hidden; display: flex; flex-direction: column; padding: 56px 20px 0; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+<div class="t-h1">Share</div>
+<div class="t-sm">Files and text between this phone and your computer.</div>
+</div>
+<div class="glass-2" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div class="row" style="gap: 12px"><div class="tile tile-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"></rect><path d="M15.5 8.5V6.5a2 2 0 00-2-2h-7a2 2 0 00-2 2v7a2 2 0 002 2h2"></path></svg></div><div class="grow"><div class="t-h3">Clipboard</div><div class="t-xs">Copy here, paste on the computer.</div></div><button class="sw on" type="button" role="switch" aria-checked="true" aria-label="Sync clipboard"></button></div>
+<button class="btn btn-block" type="button">Send clipboard to computer</button>
+<div class="glass-3" style="padding: 12px 14px; border-radius: 14px"><div class="t-xs">Last from computer · 10:31</div><div class="t-h3 mono" style="font-size: 13px">192.168.1.42:8765</div></div>
+</div>
+<div class="glass" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div class="row" style="justify-content: space-between"><div class="t-h3">Transfers</div><span class="t-xs">3 today</span></div>
+<div class="row" style="gap: 12px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--blue-t)"><path d="M17 7L7 17M15 17H7V9"></path></svg><div class="grow" style="min-width: 0"><div class="t-h3" style="font-size: 14px">invoice-march.pdf</div><div class="t-xs">From computer · 218 KB</div></div><span class="chip chip-green">Received</span></div>
+<div class="row" style="gap: 12px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--tx2)"><path d="M7 17L17 7M9 7h8v8"></path></svg><div class="grow" style="min-width: 0; display: flex; flex-direction: column; gap: 6px"><div class="row" style="justify-content: space-between"><div><div class="t-h3" style="font-size: 14px">photo-1042.jpg</div><div class="t-xs">To computer · 3.1 MB</div></div><div class="t-xs mono">62%</div></div><div class="bar"><div style="width: 62%"></div></div></div></div>
+<div class="row" style="gap: 12px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--red)"><path d="M17 7L7 17M15 17H7V9"></path></svg><div class="grow" style="min-width: 0"><div class="t-h3" style="font-size: 14px">screen-recording.mp4</div><div class="t-xs t-red">Not enough space on this phone</div></div><button class="btn btn-sm" type="button">Retry</button></div>
+</div>
+<button class="btn btn-primary btn-lg btn-block" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg>Send files to computer</button>
+<div class="glass" style="padding: 14px 18px"><div class="row" style="gap: 12px"><div class="grow"><div class="t-h3">Accept files automatically</div><div class="t-xs">Save files from this computer to Downloads/Ferry without asking.</div></div><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Accept files automatically"></button></div></div>
+<nav class="tabbar glass" aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 20px">
+<a class="tab" href="android-home.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19.5z"></path></svg>Home</a>
+<a class="tab on" href="android-share.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12M15 3l4 4-4 4M17 17H5M9 13l-4 4 4 4"></path></svg>Share</a>
+<a class="tab" href="android-permissions.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg>Permissions</a>
+<a class="tab" href="android-activity.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Activity</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

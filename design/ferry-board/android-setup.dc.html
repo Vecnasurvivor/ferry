@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Android · Setup</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wall" style="position: relative; width: 390px; height: 844px; overflow: hidden; display: flex; flex-direction: column; padding: 56px 20px 28px; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px">
+<div class="t-cap">Step 1 of 2</div>
+<div class="t-h1">Allow control</div>
+<div class="t-body">Ferry needs a few permissions so an agent can act on this phone. You can turn each one off later.</div>
+</div>
+<div class="glass" style="padding: 4px 0">
+<div class="li" style="align-items: flex-start"><div class="tile tile-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="1.8"></circle><path d="M5 8.5l7 1.2 7-1.2M12 9.7v5l-3 5.3M12 14.7l3 5.3"></path></svg></div><div class="grow"><div class="row" style="gap: 8px"><div class="t-h3">Accessibility service</div><span class="chip chip-red">Required</span></div><div class="t-sm" style="margin: 2px 0 10px">Lets an agent read the screen, tap and type.</div><a class="btn btn-sm btn-primary" href="android-setup.dc.html" style="min-height: 44px; padding: 0 18px">Turn on</a></div></div>
+<div class="li"><div class="tile tile-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"></path></svg></div><div class="grow"><div class="t-h3">Display over other apps</div><div class="t-sm">Keeps Stop above every app.</div></div><span class="chip chip-green"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>On</span></div>
+<div class="li"><div class="tile tile-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 004 0"></path></svg></div><div class="grow"><div class="t-h3">Notifications</div><div class="t-sm">Tells you when an agent connects.</div></div><span class="chip chip-green"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>On</span></div>
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="16" height="9" rx="2.5"></rect><path d="M21.5 11v3"></path></svg></div><div class="grow"><div class="t-h3">Unrestricted battery</div><div class="t-sm">Keeps the connection alive.</div></div><a class="btn btn-sm" href="android-setup.dc.html" style="min-height: 44px">Allow</a></div>
+</div>
+<div class="glass-3" style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 18px">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--tx2); margin-top: 1px"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg>
+<div class="t-sm">Android shows a warning for accessibility access. Ferry only acts while a paired computer is connected and an agent is running.</div>
+</div>
+<div class="grow"></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button class="btn btn-primary btn-lg btn-block" type="button" disabled="" style="opacity: .45; cursor: not-allowed">Continue</button>
+<div class="t-xs" style="text-align: center">Turn on the accessibility service to continue.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

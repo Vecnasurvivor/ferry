@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop · Permissions</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wall shell" style="min-height: 1180px">
+<div class="side">
+<div class="row" style="gap: 10px; padding: 2px 8px"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><circle cx="12" cy="14" r="1.6" fill="currentColor"></circle></svg></div><div class="t-h3" style="font-size: 17px">Ferry</div></div>
+<nav class="nav" aria-label="Main">
+<a href="desktop-control.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>Phone</a>
+<a href="desktop-share.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12M15 3l4 4-4 4M17 17H5M9 13l-4 4 4 4"></path></svg>Files and clipboard</a>
+<a href="desktop-history.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Activity</a>
+<a class="on" href="desktop-permissions.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg>Permissions</a>
+<a href="desktop-agents.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg>Connect agents</a>
+<a href="desktop-account.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1-4 4-6 7-6s6 2 7 6"></path></svg>Account</a>
+</nav>
+<div class="col" style="gap: 8px">
+<div class="t-cap" style="padding: 0 8px">Devices</div>
+<a class="dev on" href="desktop-control.dc.html"><div class="tile tile-blue" style="width: 34px; height: 34px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></div><div class="grow"><div class="t-h3">My Android phone</div><div class="row t-xs" style="gap: 6px"><span class="dot dot-green"></span>Connected</div></div></a>
+<a class="btn btn-sm" href="desktop-pair.dc.html" style="justify-content: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Pair a phone</a>
+</div>
+</div>
+<div class="main">
+<div class="topbar">
+<div style="flex: 1 1 320px"><div class="t-h2">Permissions</div><div class="t-sm">What agents may do on My Android phone. Changes apply instantly and sync to the phone.</div></div>
+<div class="row" style="gap: 8px; flex-wrap: wrap"><span class="chip chip-green">{{counts.allow}} allowed</span><span class="chip chip-agent">{{counts.ask}} ask first</span><span class="chip chip-red">{{counts.block}} blocked</span></div>
+</div>
+<div style="flex: 1; display: flex; flex-wrap: wrap; gap: 24px; padding: 8px 32px 40px; align-items: flex-start">
+<div style="flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="t-cap">Safety</div>
+<div class="glass" style="padding: 4px 0">
+<div class="li"><div class="tile tile-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 9v6M14 9v6"></path></svg></div><div class="grow"><div class="t-h3">Pause all agents</div><div class="t-xs">Kill switch. Every agent tool refuses until you turn this off.</div></div><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Pause all agents"></button></div>
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div class="grow"><div class="t-h3">Read-only</div><div class="t-xs">Agents can look at the screen but cannot tap, swipe or type.</div></div><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Read-only"></button></div>
+<div class="li" style="flex-direction: column; align-items: stretch; gap: 12px"><div class="row" style="gap: 14px"><div class="tile tile-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.5"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg></div><div class="grow"><div class="t-h3">Allowed sensitive apps</div><div class="t-xs">Banking, wallet, payment and password apps are blocked for agents. List package names to allow one anyway.</div></div></div><div class="row" style="gap: 10px"><input class="input mono" placeholder="com.example.app" aria-label="Package name to allow"><button class="btn btn-primary" type="button">Save</button></div></div>
+</div>
+<div class="row" style="justify-content: space-between; margin-top: 8px"><div class="t-cap">Per-action rules</div><span class="chip chip-blue">Proposed</span></div>
+<div class="glass" style="padding: 4px 0">
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div class="grow"><div class="t-h3">Read the screen</div><div class="t-xs">See text and buttons that are on screen</div></div><div class="seg"><button type="button" class="{{cls.read.allow}}" onClick="{{set.read.allow}}">Allow</button><button type="button" class="{{cls.read.ask}}" onClick="{{set.read.ask}}">Ask</button><button type="button" class="{{cls.read.block}}" onClick="{{set.read.block}}">Block</button></div></div>
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13" rx="3"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M9 6.5l1-2h4l1 2"></path></svg></div><div class="grow"><div class="t-h3">Screenshots</div><div class="t-xs">Capture what is visible</div></div><div class="seg"><button type="button" class="{{cls.shot.allow}}" onClick="{{set.shot.allow}}">Allow</button><button type="button" class="{{cls.shot.ask}}" onClick="{{set.shot.ask}}">Ask</button><button type="button" class="{{cls.shot.block}}" onClick="{{set.shot.block}}">Block</button></div></div>
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><circle cx="12" cy="12" r="8"></circle></svg></div><div class="grow"><div class="t-h3">Tap and swipe</div><div class="t-xs">Press, scroll and drag</div></div><div class="seg"><button type="button" class="{{cls.tap.allow}}" onClick="{{set.tap.allow}}">Allow</button><button type="button" class="{{cls.tap.ask}}" onClick="{{set.tap.ask}}">Ask</button><button type="button" class="{{cls.tap.block}}" onClick="{{set.tap.block}}">Block</button></div></div>
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"></path></svg></div><div class="grow"><div class="t-h3">Type text</div><div class="t-xs">Fill in fields and write messages</div></div><div class="seg"><button type="button" class="{{cls.type.allow}}" onClick="{{set.type.allow}}">Allow</button><button type="button" class="{{cls.type.ask}}" onClick="{{set.type.ask}}">Ask</button><button type="button" class="{{cls.type.block}}" onClick="{{set.type.block}}">Block</button></div></div>
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"></rect></svg></div><div class="grow"><div class="t-h3">Open apps</div><div class="t-xs">Only apps on the allowed list</div></div><div class="seg"><button type="button" class="{{cls.open.allow}}" onClick="{{set.open.allow}}">Allow</button><button type="button" class="{{cls.open.ask}}" onClick="{{set.open.ask}}">Ask</button><button type="button" class="{{cls.open.block}}" onClick="{{set.open.block}}">Block</button></div></div>
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19.5z"></path></svg></div><div class="grow"><div class="t-h3">Back, Home, Recents</div><div class="t-xs">System navigation keys</div></div><div class="seg"><button type="button" class="{{cls.nav.allow}}" onClick="{{set.nav.allow}}">Allow</button><button type="button" class="{{cls.nav.ask}}" onClick="{{set.nav.ask}}">Ask</button><button type="button" class="{{cls.nav.block}}" onClick="{{set.nav.block}}">Block</button></div></div>
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 004 0"></path></svg></div><div class="grow"><div class="t-h3">Read notifications</div><div class="t-xs">See what arrives, without opening it</div></div><div class="seg"><button type="button" class="{{cls.notif.allow}}" onClick="{{set.notif.allow}}">Allow</button><button type="button" class="{{cls.notif.ask}}" onClick="{{set.notif.ask}}">Ask</button><button type="button" class="{{cls.notif.block}}" onClick="{{set.notif.block}}">Block</button></div></div>
+<div class="li"><div class="tile tile-agent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"></path></svg></div><div class="grow"><div class="t-h3">Send messages and calls</div><div class="t-xs">Anything that reaches another person</div></div><div class="seg"><button type="button" class="{{cls.send.allow}}" onClick="{{set.send.allow}}">Allow</button><button type="button" class="{{cls.send.ask}}" onClick="{{set.send.ask}}">Ask</button><button type="button" class="{{cls.send.block}}" onClick="{{set.send.block}}">Block</button></div></div>
+<div class="li"><div class="tile tile-agent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"></path></svg></div><div class="grow"><div class="t-h3">Files and photos</div><div class="t-xs">Browse, share and delete</div></div><div class="seg"><button type="button" class="{{cls.files.allow}}" onClick="{{set.files.allow}}">Allow</button><button type="button" class="{{cls.files.ask}}" onClick="{{set.files.ask}}">Ask</button><button type="button" class="{{cls.files.block}}" onClick="{{set.files.block}}">Block</button></div></div>
+</div>
+<div class="t-xs">These rules apply to agents only. Your own clicks are never blocked. Ask pauses the agent until you approve, on the phone or here.</div>
+</div>
+<div style="flex: 0 1 380px; min-width: 300px; display: flex; flex-direction: column; gap: 12px">
+<div class="t-cap">Apps agents may open</div>
+<div class="glass" style="padding: 4px 0">
+<div class="li"><div class="tile">M</div><div class="grow t-h3">Messages</div><button class="sw on" type="button" role="switch" aria-checked="true" aria-label="Allow Messages"></button></div>
+<div class="li"><div class="tile">C</div><div class="grow t-h3">Calendar</div><button class="sw on" type="button" role="switch" aria-checked="true" aria-label="Allow Calendar"></button></div>
+<div class="li"><div class="tile">M</div><div class="grow t-h3">Maps</div><button class="sw on" type="button" role="switch" aria-checked="true" aria-label="Allow Maps"></button></div>
+<div class="li"><div class="tile">B</div><div class="grow t-h3">Browser</div><button class="sw on" type="button" role="switch" aria-checked="true" aria-label="Allow Browser"></button></div>
+<div class="li"><div class="tile">C</div><div class="grow t-h3">Camera</div><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Allow Camera"></button></div>
+</div>
+<div class="t-cap" style="margin-top: 8px">Sensitive apps</div>
+<div class="glass" style="padding: 4px 0">
+<div class="li"><div class="tile tile-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.5"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg></div><div class="grow"><div class="t-h3">Banking and payment apps</div></div><span class="chip chip-red">Blocked</span></div>
+<div class="li"><div class="tile tile-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.5"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg></div><div class="grow"><div class="t-h3">Password fields and managers</div></div><span class="chip chip-red">Blocked</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEFAULTS = { read: 'allow', shot: 'allow', tap: 'allow', type: 'allow', open: 'allow', nav: 'allow', notif: 'ask', send: 'ask', files: 'block' };
+const lv = (this.state && this.state.lv) || DEFAULTS;
+const cls = {};
+const set = {};
+const counts = { allow: 0, ask: 0, block: 0 };
+Object.keys(DEFAULTS).forEach((id) => {
+const cur = lv[id];
+counts[cur] += 1;
+cls[id] = { allow: cur === 'allow' ? 'on-allow' : '', ask: cur === 'ask' ? 'on-ask' : '', block: cur === 'block' ? 'on-block' : '' };
+set[id] = {
+allow: () => this.setState({ lv: Object.assign({}, lv, { [id]: 'allow' }) }),
+ask: () => this.setState({ lv: Object.assign({}, lv, { [id]: 'ask' }) }),
+block: () => this.setState({ lv: Object.assign({}, lv, { [id]: 'block' }) })
+};
+});
+return { cls, set, counts };
+}
+}
+</script>
+</body>
+</html>

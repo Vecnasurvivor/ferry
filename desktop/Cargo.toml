@@ -1,0 +1,28 @@
+[package]
+name = "ferry-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Ferry desktop app for Windows and Linux: see your phone, control it, and keep AI agents on a leash."
+license = "MIT"
+authors = ["Minh"]
+
+[dependencies]
+ferry = { path = "../engine" }
+eframe = "0.37"
+image = { version = "0.25", default-features = false, features = ["png"] }
+qrcode = "0.15.0"
+serde_json = "1.0.154"
+# Decodes the phone app's video inside Ferry (Cisco's OpenH264, BSD, built from source): no picture held back.
+openh264 = "0.9"
+# Reads your computer's clipboard (already part of eframe; same settings so nothing new is built).
+arboard = { version = "3.6", default-features = false, features = ["wayland-data-control"] }
+
+# Keep dependencies fast even in debug builds, so the window feels smooth while developing.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

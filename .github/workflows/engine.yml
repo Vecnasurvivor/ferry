@@ -1,0 +1,23 @@
+name: engine
+on: [push, pull_request]
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ferry-${{ matrix.os }}
+          path: |
+            engine/target/release/ferry
+            engine/target/release/ferry.exe
+          if-no-files-found: ignore

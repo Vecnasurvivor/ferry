@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop · Activity</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+.tbl{table-layout:fixed}.tbl th,.tbl td{padding-left:14px;padding-right:14px}.tbl th:nth-child(1){width:96px}.tbl th:nth-child(2){width:150px}.tbl th:nth-child(4){width:136px}.tbl td:nth-child(3){word-break:break-all;font-size:12.5px}body{margin:0}</style>
+</helmet>
+<div class="wall shell">
+<div class="side">
+<div class="row" style="gap: 10px; padding: 2px 8px"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><circle cx="12" cy="14" r="1.6" fill="currentColor"></circle></svg></div><div class="t-h3" style="font-size: 17px">Ferry</div></div>
+<nav class="nav" aria-label="Main">
+<a href="desktop-control.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>Phone</a>
+<a href="desktop-share.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12M15 3l4 4-4 4M17 17H5M9 13l-4 4 4 4"></path></svg>Files and clipboard</a>
+<a class="on" href="desktop-history.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Activity</a>
+<a href="desktop-permissions.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg>Permissions</a>
+<a href="desktop-agents.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg>Connect agents</a>
+<a href="desktop-account.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1-4 4-6 7-6s6 2 7 6"></path></svg>Account</a>
+</nav>
+<div class="col" style="gap: 8px">
+<div class="t-cap" style="padding: 0 8px">Devices</div>
+<a class="dev on" href="desktop-control.dc.html"><div class="tile tile-blue" style="width: 34px; height: 34px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></div><div class="grow"><div class="t-h3">My Android phone</div><div class="row t-xs" style="gap: 6px"><span class="dot dot-green"></span>Connected</div></div></a>
+<a class="btn btn-sm" href="desktop-pair.dc.html" style="justify-content: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Pair a phone</a>
+</div>
+</div>
+<div class="main">
+<div class="topbar">
+<div style="flex: 1 1 320px"><div class="t-h2">Activity</div><div class="t-sm">Everything agents did on your phone, in order.</div></div>
+<div class="row" style="gap: 10px; flex-wrap: wrap">
+<div class="seg"><button class="on" type="button">Today</button><button type="button">This week</button><button type="button">All</button></div>
+<button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg>Export</button>
+</div>
+</div>
+<div style="flex: 1; display: flex; flex-wrap: wrap; gap: 24px; padding: 8px 32px 40px; align-items: flex-start">
+<div style="flex: 0 1 360px; min-width: 300px; display: flex; flex-direction: column; gap: 12px">
+<div class="t-cap">Sessions</div>
+<div class="glass" style="padding: 8px; display: flex; flex-direction: column; gap: 4px">
+<a href="desktop-history.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: var(--tx1); background: rgba(255,255,255,.8); box-shadow: 0 1px 3px rgba(31,41,70,.12)"><div class="row" style="justify-content: space-between"><span class="chip chip-agent">Claude Code</span><span class="t-xs">Today 10:42</span></div><div class="t-h3">Message Sam that I’m 10 minutes late</div><div class="row" style="gap: 8px"><span class="chip chip-green">Done</span><span class="t-xs">7 actions</span></div></a>
+<a href="desktop-history.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: var(--tx1)"><div class="row" style="justify-content: space-between"><span class="chip chip-agent">Codex</span><span class="t-xs">Today 09:15</span></div><div class="t-h3">Find the dentist’s address in Maps</div><div class="row" style="gap: 8px"><span class="chip chip-green">Done</span><span class="t-xs">5 actions</span></div></a>
+<a href="desktop-history.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: var(--tx1)"><div class="row" style="justify-content: space-between"><span class="chip chip-agent">Claude Code</span><span class="t-xs">Yesterday</span></div><div class="t-h3">List tomorrow’s Calendar events</div><div class="row" style="gap: 8px"><span class="chip chip-green">Done</span><span class="t-xs">3 actions</span></div></a>
+<a href="desktop-history.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: var(--tx1)"><div class="row" style="justify-content: space-between"><span class="chip chip-agent">Codex</span><span class="t-xs">Yesterday</span></div><div class="t-h3">Pay the electricity bill</div><div class="row" style="gap: 8px"><span class="chip chip-red">Blocked</span><span class="t-xs">Banking apps are off limits</span></div></a>
+</div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="t-cap">Session detail</div>
+<div class="glass" style="padding: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 20px 22px; border-bottom: 1px solid var(--line)">
+<div style="flex: 1 1 300px"><div class="t-h2">Message Sam that I’m 10 minutes late</div><div class="row" style="gap: 8px; margin-top: 8px; flex-wrap: wrap"><span class="chip chip-agent">Claude Code</span><span class="chip">Today 10:42</span><span class="chip chip-green">Done</span></div></div>
+<button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"></path></svg>Replay</button>
+</div>
+<div style="overflow-x: auto">
+<table class="tbl">
+<thead><tr><th>Time</th><th>Tool</th><th>Arguments</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td class="mono">10:41:59</td><td class="mono"><b>phone_open_app</b></td><td class="mono" style="font-size: 12.5px">{"package":"com.example.messages"}</td><td><span class="chip chip-green">Done</span></td></tr>
+<tr><td class="mono">10:42:01</td><td class="mono"><b>phone_ui</b></td><td class="mono" style="font-size: 12.5px">{}</td><td><span class="chip chip-green">Done</span></td></tr>
+<tr><td class="mono">10:42:03</td><td class="mono"><b>phone_tap</b></td><td class="mono" style="font-size: 12.5px">{"text":"Sam"}</td><td><span class="chip chip-green">Done</span></td></tr>
+<tr><td class="mono">10:42:05</td><td class="mono"><b>phone_type</b></td><td class="mono" style="font-size: 12.5px">{"text":"Running 10 min late, start without me."}</td><td><span class="chip chip-green">Done</span></td></tr>
+<tr><td class="mono">10:42:07</td><td class="mono"><b>ask_approval</b></td><td class="mono" style="font-size: 12.5px">{"action":"send_message","to":"Sam"}</td><td><span class="chip chip-agent">Approved</span></td></tr>
+<tr><td class="mono">10:42:11</td><td class="mono"><b>phone_tap</b></td><td class="mono" style="font-size: 12.5px">{"text":"Send"}</td><td><span class="chip chip-green">Done</span></td></tr>
+<tr><td class="mono">10:42:12</td><td class="mono"><b>phone_ui</b></td><td class="mono" style="font-size: 12.5px">{}</td><td><span class="chip chip-green">Done</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

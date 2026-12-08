@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_description">Lets AI agents you pair with Ferry read the screen and tap, swipe and type for you. Sensitive apps are blocked. You can pause it any time in the Ferry app.</string>
+</resources>

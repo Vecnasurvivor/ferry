@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Android · Sign in</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:14px;border:0;background:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(31,41,70,.16);color:var(--tx1);font:600 15px/1 var(--f-ui);cursor:pointer;text-decoration:none;width:100%;box-sizing:border-box}
+.or{display:flex;align-items:center;gap:12px;color:var(--tx3);font:500 13px/16px var(--f-ui)}
+.or:before,.or:after{content:"";flex:1;height:1px;background:rgba(17,21,28,.12)}
+</style>
+</helmet>
+<div class="wall" style="position: relative; width: 390px; height: 844px; overflow: hidden; display: flex; flex-direction: column; padding: 56px 20px 28px; gap: 16px">
+<div class="row" style="gap: 10px; padding: 0 4px"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><circle cx="12" cy="14" r="1.6" fill="currentColor"></circle></svg></div><div class="t-h3" style="font-size: 18px">Ferry</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 8px 4px 0">
+<div class="t-h1">Sign in</div>
+<div class="t-body">Your history and paired computers follow you.</div>
+</div>
+<div class="glass-2" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 16px">
+<div class="field"><label for="as-mail">Email</label><input id="as-mail" class="input" type="email" value="you@example.com"></div>
+<div class="field"><label for="as-pass">Password</label><input id="as-pass" class="input" type="password" value="correct horse battery"></div>
+<div class="row" style="justify-content: flex-end"><a class="t-sm" href="android-signin.dc.html" style="color: var(--blue-t); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Forgot password?</a></div>
+</div>
+<div class="or">or</div>
+<button class="gbtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 12h8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>Continue with Google</button>
+<div class="grow"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a class="btn btn-primary btn-lg btn-block" href="android-setup.dc.html">Sign in</a>
+<a class="btn btn-block" style="height: 48px" href="android-signin.dc.html">Create account</a>
+<a class="btn btn-quiet btn-block" style="height: 48px" href="android-setup.dc.html">Skip for now</a>
+<div class="t-xs" style="text-align: center">Without an account, history stays on this phone.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

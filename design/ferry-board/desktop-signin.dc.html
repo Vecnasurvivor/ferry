@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop · Sign in</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:14px;border:0;background:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(31,41,70,.16);color:var(--tx1);font:600 15px/1 var(--f-ui);cursor:pointer;text-decoration:none;width:100%;box-sizing:border-box}
+.or{display:flex;align-items:center;gap:12px;color:var(--tx3);font:500 13px/16px var(--f-ui)}
+.or:before,.or:after{content:"";flex:1;height:1px;background:rgba(17,21,28,.12)}
+</style>
+</helmet>
+<div class="wall" style="min-height: 860px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 72px; padding: 48px 56px; box-sizing: border-box">
+<div style="flex: 1 1 380px; max-width: 460px; display: flex; flex-direction: column; gap: 28px">
+<div class="row" style="gap: 12px"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><circle cx="12" cy="14" r="1.6" fill="currentColor"></circle></svg></div><div class="t-h2">Ferry</div></div>
+<div class="t-hero" style="font-size: 44px; line-height: 50px">Pick up where you left off.</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="row" style="gap: 14px; align-items: flex-start"><div class="tile tile-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></div><div><div class="t-h3">Past sessions stay saved</div><div class="t-sm">Every task, tool call and result, on any computer you sign in to.</div></div></div>
+<div class="row" style="gap: 14px; align-items: flex-start"><div class="tile tile-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></div><div><div class="t-h3">Your phones come back</div><div class="t-sm">Paired phones are remembered, so there is nothing to pair twice.</div></div></div>
+<div class="row" style="gap: 14px; align-items: flex-start"><div class="tile tile-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg></div><div><div class="t-h3">Rules follow you</div><div class="t-sm">Permissions and allowed apps load with your account.</div></div></div>
+</div>
+</div>
+<div class="glass-2" style="flex: 1 1 400px; max-width: 460px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div class="seg" role="group" aria-label="Account" style="display: flex"><button class="{{inCls}}" type="button" style="flex: 1; height: 38px">Sign in</button><button class="{{upCls}}" type="button" style="flex: 1; height: 38px">Create account</button></div>
+<div><div class="t-h2">{{h2}}</div><div class="t-sm" style="margin-top: 4px">{{sub}}</div></div>
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}"><div class="row" style="gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--red-s)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--red-t)"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16h.01"></path></svg><span class="t-sm" style="color: var(--red-t)">That email and password don’t match. Try again or reset your password.</span></div></sc-if>
+<div class="field"><label for="su-mail">Email</label><input id="su-mail" class="{{fieldCls}}" type="email" value="you@example.com" autocomplete="email"></div>
+<div class="field"><label for="su-pass">Password</label><input id="su-pass" class="{{fieldCls}}" type="password" value="correct horse battery" autocomplete="current-password"></div>
+<sc-if value="{{isCreate}}" hint-placeholder-val="{{ false }}"><div class="field"><label for="su-pass2">Confirm password</label><input id="su-pass2" class="input" type="password" value="correct horse battery"><div class="hint">At least 12 characters.</div></div></sc-if>
+<sc-if value="{{isSignIn}}" hint-placeholder-val="{{ true }}"><div class="row" style="justify-content: flex-end"><a class="t-sm" href="desktop-signin.dc.html" style="color: var(--blue-t); font-weight: 600; text-decoration: none">Forgot password?</a></div></sc-if>
+<a class="btn btn-primary btn-block" style="height: 48px; font-size: 15px" href="desktop-pair.dc.html">{{cta}}</a>
+<div class="or">or</div>
+<button class="gbtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 12h8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>Continue with Google</button>
+<div class="col" style="gap: 6px; align-items: center"><a class="t-sm" href="desktop-pair.dc.html" style="color: var(--blue-t); font-weight: 600; text-decoration: none">Use without an account</a><div class="t-xs" style="text-align: center">History then stays on this computer only.</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["signin","create"],"default":"signin","section":"State"},"state":{"editor":"enum","options":["idle","error"],"default":"idle","section":"State"},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+const c = (this.props.mode ?? 'signin') === 'create';
+const err = (this.props.state ?? 'idle') === 'error';
+return { isCreate: c, isSignIn: !c, isError: err && !c, inCls: c ? '' : 'on', upCls: c ? 'on' : '', fieldCls: (err && !c) ? 'input err' : 'input',
+h2: c ? 'Create your account' : 'Welcome back', sub: c ? 'Saves your history and paired phones.' : 'Sign in to load your history and phones.', cta: c ? 'Create account' : 'Sign in' };
+}
+}
+</script>
+</body>
+</html>

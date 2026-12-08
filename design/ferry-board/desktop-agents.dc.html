@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop · Agents</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wall shell" style="min-height: 1080px">
+<div class="side">
+<div class="row" style="gap: 10px; padding: 2px 8px"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><circle cx="12" cy="14" r="1.6" fill="currentColor"></circle></svg></div><div class="t-h3" style="font-size: 17px">Ferry</div></div>
+<nav class="nav" aria-label="Main">
+<a href="desktop-control.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>Phone</a>
+<a href="desktop-share.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12M15 3l4 4-4 4M17 17H5M9 13l-4 4 4 4"></path></svg>Files and clipboard</a>
+<a href="desktop-history.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Activity</a>
+<a href="desktop-permissions.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg>Permissions</a>
+<a class="on" href="desktop-agents.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg>Connect agents</a>
+<a href="desktop-account.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1-4 4-6 7-6s6 2 7 6"></path></svg>Account</a>
+</nav>
+<div class="col" style="gap: 8px">
+<div class="t-cap" style="padding: 0 8px">Devices</div>
+<a class="dev on" href="desktop-control.dc.html"><div class="tile tile-blue" style="width: 34px; height: 34px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></div><div class="grow"><div class="t-h3">My Android phone</div><div class="row t-xs" style="gap: 6px"><span class="dot dot-green"></span>Connected</div></div></a>
+<a class="btn btn-sm" href="desktop-pair.dc.html" style="justify-content: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Pair a phone</a>
+</div>
+</div>
+<div class="main">
+<div class="topbar">
+<div style="flex: 1 1 340px"><div class="t-h2">Connect agents</div><div class="t-sm">Agents connect to Ferry through MCP and act on your phone within the permissions you set.</div></div>
+<div class="row" style="gap: 8px; flex-wrap: wrap"><span class="chip chip-green"><span class="dot dot-green"></span>MCP server running</span><span class="chip mono">127.0.0.1:[PORT]</span></div>
+</div>
+<div style="flex: 1; display: flex; flex-wrap: wrap; gap: 24px; padding: 8px 32px 40px; align-items: flex-start">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="t-cap">Add Ferry to your agent</div>
+<div class="glass pad" style="display: flex; flex-direction: column; gap: 14px">
+<div class="row" style="gap: 12px"><div class="tile tile-agent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg></div><div class="grow"><div class="t-h3">Claude Code</div><div class="t-xs">One command, then it appears in /mcp</div></div><button class="btn btn-sm" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"></rect><path d="M15.5 8.5V6.5a2 2 0 00-2-2h-7a2 2 0 00-2 2v7a2 2 0 002 2h2"></path></svg>Copy</button></div>
+<pre class="code"><span class="c-m"># runs the Ferry MCP server as a local process</span>
+claude mcp add ferry -- <span class="c-o">[FERRY_MCP_COMMAND]</span>
+
+<span class="c-m"># or connect to the running app over HTTP</span>
+claude mcp add --transport http ferry http://127.0.0.1:<span class="c-o">[PORT]</span>/mcp</pre>
+</div>
+<div class="glass pad" style="display: flex; flex-direction: column; gap: 14px">
+<div class="row" style="gap: 12px"><div class="tile tile-agent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg></div><div class="grow"><div class="t-h3">Codex</div><div class="t-xs">CLI and IDE extension share one config</div></div><button class="btn btn-sm" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"></rect><path d="M15.5 8.5V6.5a2 2 0 00-2-2h-7a2 2 0 00-2 2v7a2 2 0 002 2h2"></path></svg>Copy</button></div>
+<pre class="code"><span class="c-m"># runs the Ferry MCP server as a local process</span>
+codex mcp add ferry -- <span class="c-o">[FERRY_MCP_COMMAND]</span>
+
+<span class="c-m"># or connect to the running app over HTTP</span>
+codex mcp add ferry --url http://127.0.0.1:<span class="c-o">[PORT]</span>/mcp
+
+<span class="c-m"># or edit ~/.codex/config.toml</span>
+<span class="c-k">[mcp_servers.ferry]</span>
+command = <span class="c-s">"[FERRY_MCP_COMMAND]"</span>
+args = []</pre>
+</div>
+<div class="t-xs">Commands follow each tool’s documented mcp add syntax. Anything in [BRACKETS] depends on how you ship the server.</div>
+</div>
+<div style="flex: 0 1 400px; min-width: 300px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="t-cap">Connected agents</div>
+<div class="glass" style="padding: 4px 0">
+<div class="li"><div class="tile tile-agent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg></div><div class="grow"><div class="t-h3">Claude Code</div><div class="t-xs">Message Sam that I’m 10 minutes late</div></div><span class="chip chip-agent"><span class="dot dot-agent dot-live"></span>Working</span></div>
+<div class="li"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg></div><div class="grow"><div class="t-h3">Codex</div><div class="t-xs">Last used yesterday</div></div><span class="chip">Idle</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="row" style="justify-content: space-between"><div class="t-cap">Tools agents can call</div><span class="chip chip-blue">Names partly proposed</span></div>
+<div class="glass" style="padding: 4px 0">
+<div class="li" style="padding: 11px 18px"><div class="mono t-h3" style="width: 150px; flex: none; font-size: 13px">phone_ui</div><div class="t-sm grow">Text and elements on screen</div></div>
+<div class="li" style="padding: 11px 18px"><div class="mono t-h3" style="width: 150px; flex: none; font-size: 13px">phone_screenshot</div><div class="t-sm grow">Image of the screen</div></div>
+<div class="li" style="padding: 11px 18px"><div class="mono t-h3" style="width: 150px; flex: none; font-size: 13px">phone_tap</div><div class="t-sm grow">Press an element or point</div></div>
+<div class="li" style="padding: 11px 18px"><div class="mono t-h3" style="width: 150px; flex: none; font-size: 13px">phone_swipe</div><div class="t-sm grow">Scroll or drag</div></div>
+<div class="li" style="padding: 11px 18px"><div class="mono t-h3" style="width: 150px; flex: none; font-size: 13px">phone_type</div><div class="t-sm grow">Enter text in the focused field</div></div>
+<div class="li" style="padding: 11px 18px"><div class="mono t-h3" style="width: 150px; flex: none; font-size: 13px">phone_open_app</div><div class="t-sm grow">Launch an allowed app</div></div>
+<div class="li" style="padding: 11px 18px"><div class="mono t-h3" style="width: 150px; flex: none; font-size: 13px">phone_key</div><div class="t-sm grow">Back, Home, Recents</div></div>
+<div class="li" style="padding: 11px 18px"><div class="mono t-h3" style="width: 150px; flex: none; font-size: 13px">phone_wait</div><div class="t-sm grow">Pause until the screen changes</div></div>
+</div>
+<div class="t-xs">phone_ui and phone_open_app come from your activity log; the rest are proposed names. Each tool maps to a permission.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

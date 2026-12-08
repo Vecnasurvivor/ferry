@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop · Agent window</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.win{width:100%;min-height:860px;box-sizing:border-box;display:flex;flex-direction:column}
+.wbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px 24px;min-height:72px}
+.tabs{display:inline-flex;padding:3px;gap:2px;background:rgba(17,21,28,.07);border-radius:12px}
+.tabs a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 22px;border-radius:10px;color:var(--tx2);font:600 14px/1 var(--f-ui);text-decoration:none}
+.tabs a.on{background:#fff;color:var(--tx1);box-shadow:0 1px 3px rgba(31,41,70,.18)}
+.rail{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:22px}
+.rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:64px;height:60px;border-radius:16px;border:0;background:transparent;color:var(--tx2);font:600 11px/14px var(--f-ui);cursor:pointer;text-decoration:none}
+.rb:hover,.rb.on{background:rgba(255,255,255,.85);color:var(--tx1)}
+.rb.on{color:var(--blue-t)}
+.back{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 8px;border-radius:12px;color:var(--tx1);font:600 14px/1 var(--f-ui);text-decoration:none;background:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(31,41,70,.14)}
+.drop{border:1.5px dashed rgba(17,21,28,.32);border-radius:16px;background:rgba(255,255,255,.35)}
+.bar{height:6px;border-radius:3px;background:rgba(17,21,28,.1)}
+.bar>div{height:100%;border-radius:3px;background:var(--blue)}
+</style>
+</helmet>
+<div class="wall win">
+<div class="wbar">
+<div class="row" style="gap: 14px; min-width: 0">
+<a class="back" href="desktop-history.dc.html" aria-label="Back to Ferry menu"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Ferry</a>
+<div><div class="t-h3">My Android phone</div><div class="row t-xs" style="gap: 8px"><span class="dot dot-green"></span>Connected<span aria-hidden="true">·</span>Same Wi-Fi</div></div>
+</div>
+<div class="tabs"><a href="desktop-control.dc.html">Control</a><a class="on" href="desktop-workspace.dc.html">Agent<span class="dot dot-agent dot-live"></span></a></div>
+<div class="row" style="gap: 10px; justify-content: flex-end"><a class="btn" href="desktop-control.dc.html">Take over</a><button class="btn btn-danger" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"></rect></svg>Pause all agents</button></div>
+</div>
+<div style="flex: 1; display: flex; gap: 20px; padding: 0 24px 24px; align-items: stretch">
+<div class="glass" style="flex: 0 0 320px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div class="t-cap">Agents</div>
+<div class="glass-2" style="padding: 14px; display: flex; flex-direction: column; gap: 12px; border: 1.5px solid rgba(255,138,31,.5); border-radius: 18px">
+<div class="row" style="gap: 12px"><div class="tile tile-agent" style="width: 40px; height: 40px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg></div><div class="grow"><div class="t-h3" style="white-space: nowrap">Claude Code</div><div class="t-xs">Through MCP</div></div><span class="chip chip-agent"><span class="dot dot-agent dot-live"></span>Working</span></div>
+<div class="t-cap">Task</div><div class="t-h3" style="margin-top: -8px">Message Sam that I’m 10 minutes late</div>
+<div class="row" style="gap: 8px"><button class="btn btn-sm grow" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"></path></svg>Pause</button><button class="btn btn-sm btn-danger-soft grow" type="button">Stop</button></div>
+</div>
+<div class="glass-3" style="padding: 14px; display: flex; flex-direction: column; gap: 10px; border-radius: 18px">
+<div class="row" style="gap: 12px"><div class="tile" style="width: 40px; height: 40px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 19h8"></path></svg></div><div class="grow"><div class="t-h3">Codex</div><div class="t-xs">Through MCP</div></div><span class="chip">Idle</span></div>
+</div>
+<div class="grow"></div>
+<a class="btn btn-quiet btn-sm" href="desktop-agents.dc.html" style="justify-content: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Connect another agent</a>
+</div>
+<div class="glass-3" style="position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 56px 20px 20px; border-radius: 28px">
+<div class="glass" style="position: absolute; left: 20px; top: 20px; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px"><span style="width: 14px; height: 14px; border: 2px solid var(--agent); border-radius: 4px"></span><span class="t-xs" style="color: var(--tx2)">What the agent is acting on</span></div>
+<div class="devframe"><div class="devscreen mock">
+<div style="position: absolute; left: 0; right: 0; top: 40px; height: 56px" class="mock-bar"><span>Messages</span><span class="mock-av" style="width: 34px; height: 34px; background: #E6E6E1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></div>
+<div class="mock-row" style="position: absolute; left: 0; right: 0; top: 100px"><div class="mock-av">A</div><div class="grow"><div class="mock-t">Ana</div><div class="mock-s">See you at seven</div></div><div class="mock-time">10:38</div></div>
+<div class="mock-row" style="position: absolute; left: 0; right: 0; top: 170px"><div class="mock-av">S</div><div class="grow"><div class="mock-t">Sam</div><div class="mock-s">Where are you?</div></div><div class="mock-time">10:31</div></div>
+<div class="mock-row" style="position: absolute; left: 0; right: 0; top: 240px"><div class="mock-av">P</div><div class="grow"><div class="mock-t">Priya</div><div class="mock-s">Sent the files</div></div><div class="mock-time">Mon</div></div>
+<div class="mock-row" style="position: absolute; left: 0; right: 0; top: 310px"><div class="mock-av">L</div><div class="grow"><div class="mock-t">Leo</div><div class="mock-s">Thanks!</div></div><div class="mock-time">Sun</div></div>
+<div class="mock-row" style="position: absolute; left: 0; right: 0; top: 380px"><div class="mock-av">M</div><div class="grow"><div class="mock-t">Mara</div><div class="mock-s">Call me later</div></div><div class="mock-time">Sat</div></div>
+<div class="target" style="left: 6px; top: 167px; width: 270px; height: 76px"></div>
+<div class="tag" style="left: 14px; top: 143px">Tap “Sam”</div>
+<div class="ripple" style="left: 218px; top: 183px"></div>
+<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" style="position: absolute; left: 234px; top: 202px; fill: #FF8A1F; stroke: #2B1500; stroke-width: 1.5; stroke-linejoin: round"><path d="M5 3.5l14 7-6 2-2 6z"></path></svg>
+<div class="glass-2" style="position: absolute; left: 14px; right: 14px; bottom: 16px; height: 46px; border-radius: 23px; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 16px"><span class="dot dot-agent dot-live"></span><span class="grow" style="color: var(--tx1); font: 600 13px/18px var(--f-ui); white-space: nowrap">Claude Code is in control</span><span class="chip chip-red" style="height: 30px">Stop</span></div>
+<div class="ctrl-edge"></div>
+</div></div>
+<div class="t-xs">Live view. Your clicks pause the agent until you press Resume.</div>
+</div>
+<div class="glass" style="flex: 0 0 360px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div class="row" style="justify-content: space-between"><div class="t-cap">Steps</div><a class="t-xs" href="desktop-history.dc.html" style="color: var(--blue-t); font-weight: 600; text-decoration: none">All activity</a></div>
+<div>
+<div class="step"><div class="ic green"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div class="grow"><div class="t-h3">Read screen</div><div class="t-xs mono">phone_ui</div></div><div class="t-xs mono">10:42:01</div></div>
+<div class="step"><div class="ic green"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><circle cx="12" cy="12" r="8"></circle></svg></div><div class="grow"><div class="t-h3">Tapped “Sam”</div><div class="t-xs">Row 2 in Messages</div></div><div class="t-xs mono">10:42:03</div></div>
+<div class="step"><div class="ic green"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"></path></svg></div><div class="grow"><div class="t-h3">Typed a message</div><div class="t-xs">“Running 10 min late, start without me.”</div></div><div class="t-xs mono">10:42:05</div></div>
+<div class="step"><div class="ic agent"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"></path></svg></div>
+<div class="grow" style="display: flex; flex-direction: column; gap: 10px"><div><div class="t-h3">Send message to Sam</div><div class="t-xs t-agent" style="font-weight: 600">Waiting for your approval</div></div>
+<div class="row" style="gap: 8px"><button class="btn btn-sm" type="button">Deny</button><button class="btn btn-sm btn-primary" type="button">Allow once</button></div>
+<div class="t-xs">You can also answer on your phone.</div></div></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

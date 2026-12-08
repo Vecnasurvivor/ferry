@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Android · Activity</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="wall" style="position: relative; width: 390px; height: 844px; overflow: hidden; display: flex; flex-direction: column; padding: 56px 20px 0; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+<div class="t-h1">Activity</div>
+<div class="t-sm">Everything agents did on this phone.</div>
+</div>
+<div class="row" style="gap: 8px; padding: 0 2px">
+<span class="chip chip-blue" style="height: 32px; padding: 0 14px">All</span>
+<span class="chip" style="height: 32px; padding: 0 14px">Claude Code</span>
+<span class="chip" style="height: 32px; padding: 0 14px">Codex</span>
+</div>
+<div class="t-cap" style="padding: 2px 4px 0">Today</div>
+<div class="glass-2" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="row" style="justify-content: space-between"><span class="chip chip-agent">Claude Code</span><span class="t-xs">10:42</span></div>
+<div class="t-h3">Message Sam that I’m 10 minutes late</div>
+<div class="row" style="gap: 8px"><span class="chip chip-green">Done</span><span class="t-xs">7 actions</span></div>
+</div>
+<hr class="hr">
+<div>
+<div class="step" style="padding-bottom: 12px"><div class="ic green"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div class="grow"><div class="t-h3">Read screen</div><div class="t-xs">Messages</div></div><div class="t-xs mono">10:42:01</div></div>
+<div class="step" style="padding-bottom: 12px"><div class="ic green"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><circle cx="12" cy="12" r="8"></circle></svg></div><div class="grow"><div class="t-h3">Tapped “Sam”</div><div class="t-xs">Messages</div></div><div class="t-xs mono">10:42:03</div></div>
+<div class="step" style="padding-bottom: 12px"><div class="ic green"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"></path></svg></div><div class="grow"><div class="t-h3">Typed a message</div><div class="t-xs">Running 10 min late…</div></div><div class="t-xs mono">10:42:05</div></div>
+<div class="step"><div class="ic agent"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"></path></svg></div><div class="grow"><div class="t-h3">Send message</div><div class="t-xs t-agent" style="font-weight: 600">You approved</div></div><div class="t-xs mono">10:42:11</div></div>
+</div>
+</div>
+<div class="glass" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+<div class="row" style="justify-content: space-between"><span class="chip chip-agent">Codex</span><span class="t-xs">09:15</span></div>
+<div class="t-h3">Find the dentist’s address in Maps</div>
+<div class="row" style="gap: 8px"><span class="chip chip-green">Done</span><span class="t-xs">5 actions</span></div>
+</div>
+<div class="glass" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+<div class="row" style="justify-content: space-between"><span class="chip chip-agent">Codex</span><span class="t-xs">Yesterday</span></div>
+<div class="t-h3">Pay the electricity bill</div>
+<div class="row" style="gap: 8px"><span class="chip chip-red">Blocked</span><span class="t-xs">Banking apps are off limits</span></div>
+</div>
+<nav class="tabbar glass" aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 20px">
+<a class="tab" href="android-home.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19.5z"></path></svg>Home</a>
+<a class="tab" href="android-share.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12M15 3l4 4-4 4M17 17H5M9 13l-4 4 4 4"></path></svg>Share</a>
+<a class="tab" href="android-permissions.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z"></path></svg>Permissions</a>
+<a class="tab on" href="android-activity.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>Activity</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1330,
+      "title": "00 Direction"
+    },
+    {
+      "file": "Flow.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1000,
+      "title": "01 Flow and architecture"
+    },
+    {
+      "file": "Architecture.dc.html",
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 1000,
+      "title": "Architecture map"
+    },
+    {
+      "file": "System.dc.html",
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1300,
+      "title": "02 Design system"
+    },
+    {
+      "file": "desktop-signin.dc.html",
+      "x": 0,
+      "y": 1720,
+      "w": 1280,
+      "h": 860,
+      "title": "Desktop · Sign in",
+      "expand": "fill"
+    },
+    {
+      "file": "desktop-pair.dc.html",
+      "x": 1360,
+      "y": 1720,
+      "w": 1280,
+      "h": 860,
+      "title": "Desktop · Pair a phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "desktop-control.dc.html",
+      "x": 2720,
+      "y": 1720,
+      "w": 1280,
+      "h": 860,
+      "title": "Desktop · Control tab (you)",
+      "expand": "fill"
+    },
+    {
+      "file": "desktop-popout.dc.html",
+      "x": 4080,
+      "y": 1720,
+      "w": 520,
+      "h": 860,
+      "title": "Pop-out window"
+    },
+    {
+      "file": "desktop-fullscreen.dc.html",
+      "x": 4680,
+      "y": 1720,
+      "w": 1280,
+      "h": 860,
+      "title": "Fullscreen",
+      "expand": "fill"
+    },
+    {
+      "file": "desktop-workspace.dc.html",
+      "x": 6040,
+      "y": 1720,
+      "w": 1280,
+      "h": 860,
+      "title": "Desktop · Agent tab (live)",
+      "expand": "fill"
+    },
+    {
+      "file": "desktop-share.dc.html",
+      "x": 7400,
+      "y": 1720,
+      "w": 1280,
+      "h": 920,
+      "title": "Desktop · Files and clipboard",
+      "expand": "fill"
+    },
+    {
+      "file": "desktop-permissions.dc.html",
+      "x": 8760,
+      "y": 1720,
+      "w": 1280,
+      "h": 1180,
+      "title": "Desktop · Permissions",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "desktop-agents.dc.html",
+      "x": 10120,
+      "y": 1720,
+      "w": 1280,
+      "h": 1080,
+      "title": "Desktop · Connect agents (MCP)",
+      "expand": "fill"
+    },
+    {
+      "file": "desktop-history.dc.html",
+      "x": 11480,
+      "y": 1720,
+      "w": 1280,
+      "h": 860,
+      "title": "Desktop · Activity",
+      "expand": "fill"
+    },
+    {
+      "file": "desktop-account.dc.html",
+      "x": 12840,
+      "y": 1720,
+      "w": 1280,
+      "h": 860,
+      "title": "Desktop · Account",
+      "expand": "fill"
+    },
+    {
+      "file": "android-welcome.dc.html",
+      "x": 0,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Welcome",
+      "radius": 28
+    },
+    {
+      "file": "android-signin.dc.html",
+      "x": 470,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Sign in",
+      "radius": 28
+    },
+    {
+      "file": "android-setup.dc.html",
+      "x": 940,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Setup",
+      "radius": 28
+    },
+    {
+      "file": "android-scan.dc.html",
+      "x": 1410,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Scan QR",
+      "radius": 28
+    },
+    {
+      "file": "android-pairing.dc.html",
+      "x": 1880,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Pairing code",
+      "radius": 28
+    },
+    {
+      "file": "android-allow.dc.html",
+      "x": 2350,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Allow computer",
+      "radius": 28
+    },
+    {
+      "file": "android-home.dc.html",
+      "x": 2820,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Connected",
+      "radius": 28
+    },
+    {
+      "file": "android-share.dc.html",
+      "x": 3290,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Share",
+      "radius": 28
+    },
+    {
+      "file": "android-live.dc.html",
+      "x": 3760,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Agent in control",
+      "radius": 28
+    },
+    {
+      "file": "android-approve.dc.html",
+      "x": 4230,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Approve action",
+      "radius": 28
+    },
+    {
+      "file": "android-permissions.dc.html",
+      "x": 4700,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Permissions",
+      "radius": 28
+    },
+    {
+      "file": "android-activity.dc.html",
+      "x": 5170,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Android · Activity",
+      "radius": 28
+    }
+  ],
+  "annotations": [
+    {
+      "id": "n1",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 5360,
+      "text": "Start here",
+      "kind": "title1"
+    },
+    {
+      "id": "n2",
+      "x": 0,
+      "y": 1420,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Desktop app",
+      "kind": "title1"
+    },
+    {
+      "id": "n3",
+      "x": 0,
+      "y": 3040,
+      "w": 240,
+      "maxW": 5560,
+      "text": "Android app",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flow and architecture</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/0cea2f4fe9394fe6eb30918852d06908.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.cd{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:12px;border-radius:16px;font:400 14px/20px var(--f-ui);color:var(--tx2)}
+.cd b{color:var(--tx1);font-weight:600}
+.al{position:absolute;text-align:center;font:500 13px/16px var(--f-ui);color:var(--tx3)}
+.cap{position:absolute;font:600 11.5px/16px var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--tx3)}
+</style>
+</helmet>
+<div class="wall" style="position: relative; width: 1280px; height: 1000px; overflow: hidden">
+<div style="position: absolute; left: 64px; top: 800px; width: 1152px; height: 136px; box-sizing: border-box; border: 1.5px dashed rgba(17,21,28,.35); border-radius: 22px; background: rgba(255,255,255,.3)"></div>
+
+<svg role="img" aria-label="From Agent to Desktop app, MCP call" width="127" height="8" viewBox="0 0 127 8" preserveAspectRatio="none" style="position: absolute; left: 256px; top: 247px; width: 127px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 123 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="From Desktop app back to Agent, tool result" width="127" height="8" viewBox="0 0 127 8" preserveAspectRatio="none" style="position: absolute; left: 257px; top: 281px; width: 127px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 127 4 L 4 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="From Desktop app to Android app, command over the paired link" width="127" height="8" viewBox="0 0 127 8" preserveAspectRatio="none" style="position: absolute; left: 576px; top: 247px; width: 127px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 123 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg role="img" aria-label="From Android app back to Desktop app, screen and events" width="127" height="8" viewBox="0 0 127 8" preserveAspectRatio="none" style="position: absolute; left: 577px; top: 281px; width: 127px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 127 4 L 4 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg role="img" aria-label="From Android app to Other apps, taps and text" width="127" height="8" viewBox="0 0 127 8" preserveAspectRatio="none" style="position: absolute; left: 896px; top: 264px; width: 127px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 123 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+
+<svg role="img" aria-label="From Open the app to Show QR code" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 256px; top: 482px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+<svg role="img" aria-label="From Show QR code to Scan the QR on the computer" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 496px; top: 482px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+<svg role="img" aria-label="From Scan the QR to Allow this computer" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 736px; top: 482px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-8" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-8)"></path></svg>
+<svg role="img" aria-label="From Allow this computer to Paired" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 976px; top: 482px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-9" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-9)"></path></svg>
+
+<svg role="img" aria-label="From Unpaired to Pairing" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 216px; top: 668px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-10" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-10)"></path></svg>
+<svg role="img" aria-label="From Pairing to Connected" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 416px; top: 668px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-11" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-11)"></path></svg>
+<svg role="img" aria-label="From Connected to Agent acting, when an agent starts" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 616px; top: 668px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-12" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-12)"></path></svg>
+<svg role="img" aria-label="From Agent acting to Needs approval, for a risky action" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 816px; top: 668px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-13" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-13)"></path></svg>
+<svg role="img" aria-label="From Needs approval to Stopped, when denied or stopped" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 1016px; top: 668px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #4F5866; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-14" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4F5866" stroke="none" style="stroke: none; fill: #4F5866; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-14)"></path></svg>
+
+<div style="position: absolute; left: 64px; top: 64px; font: 600 30px/36px var(--f-ui); letter-spacing: -.025em">How it fits together</div>
+<div style="position: absolute; left: 64px; top: 108px; width: 900px; font: 400 15px/22px var(--f-ui); color: var(--tx2)">Top: who talks to whom. Middle: the pairing moment. Bottom: the states every screen has to cover.</div>
+<div class="cap" style="left: 64px; top: 184px">Architecture</div>
+<div class="cap" style="left: 64px; top: 380px">Pairing, once per computer</div>
+<div class="cap" style="left: 64px; top: 600px">App states</div>
+
+<div class="cd glass-2" style="position: absolute; left: 64px; top: 216px; width: 192px; height: 104px"><span><b>Agent</b><br>Claude Code or Codex</span></div>
+<div class="cd glass-2" style="position: absolute; left: 384px; top: 216px; width: 192px; height: 104px"><span><b>Desktop app</b><br>Live view, files, clipboard, MCP</span></div>
+<div class="cd glass-2" style="position: absolute; left: 704px; top: 216px; width: 192px; height: 104px"><span><b>Android app</b><br>Control, approvals, files, clipboard</span></div>
+<div class="cd glass-2" style="position: absolute; left: 1024px; top: 216px; width: 192px; height: 104px"><span><b>Other apps</b><br>Messages, Maps, Browser</span></div>
+
+<div class="cd glass-2" style="position: absolute; left: 64px; top: 420px; width: 192px; height: 132px"><span><i style="font-style: normal; font-size: 11px; letter-spacing: .07em; color: var(--blue-t)">PHONE</i><br><b>Open Ferry</b><br>Grant control access</span></div>
+<div class="cd glass-2" style="position: absolute; left: 304px; top: 420px; width: 192px; height: 132px"><span><i style="font-style: normal; font-size: 11px; letter-spacing: .07em; color: var(--blue-t)">PHONE</i><br><b>Show QR code</b><br>Or address and code, short-lived</span></div>
+<div class="cd glass-2" style="position: absolute; left: 544px; top: 420px; width: 192px; height: 132px"><span><i style="font-style: normal; font-size: 11px; letter-spacing: .07em; color: var(--tx3)">COMPUTER</i><br><b>Scan the QR</b><br>Or type the address and code</span></div>
+<div class="cd glass-2" style="position: absolute; left: 784px; top: 420px; width: 192px; height: 132px"><span><i style="font-style: normal; font-size: 11px; letter-spacing: .07em; color: var(--blue-t)">PHONE</i><br><b>Allow this computer?</b><br>One tap to confirm</span></div>
+<div class="cd glass-2" style="position: absolute; left: 1024px; top: 420px; width: 192px; height: 132px"><span><i style="font-style: normal; font-size: 11px; letter-spacing: .07em; color: var(--green)">BOTH</i><br><b>Paired</b><br>Remembered, reconnects on its own</span></div>
+
+<div class="cd glass-2" style="position: absolute; left: 64px; top: 640px; width: 152px; height: 64px"><span><b>Unpaired</b></span></div>
+<div class="cd glass-2" style="position: absolute; left: 264px; top: 640px; width: 152px; height: 64px"><span><b>Pairing</b></span></div>
+<div class="cd glass-2" style="position: absolute; left: 464px; top: 640px; width: 152px; height: 64px"><span><b>Connected</b></span></div>
+<div class="cd glass-2" style="position: absolute; left: 664px; top: 640px; width: 152px; height: 64px; background: rgba(255,222,190,.85)"><span><b>Agent acting</b></span></div>
+<div class="cd glass-2" style="position: absolute; left: 864px; top: 640px; width: 152px; height: 64px; background: rgba(255,222,190,.85)"><span><b>Needs approval</b></span></div>
+<div class="cd glass-2" style="position: absolute; left: 1064px; top: 640px; width: 152px; height: 64px"><span><b>Stopped</b></span></div>
+
+<div class="al" style="left: 272px; top: 223px; width: 96px">MCP call</div>
+<div class="al" style="left: 272px; top: 297px; width: 96px">Result</div>
+<div class="al" style="left: 584px; top: 223px; width: 112px">Command</div>
+<div class="al" style="left: 584px; top: 297px; width: 112px">Screen + events</div>
+<div class="al" style="left: 916px; top: 240px; width: 88px">Taps, text</div>
+
+<div style="position: absolute; left: 64px; top: 724px; width: 1152px; font: 400 14px/21px var(--f-ui); color: var(--tx2)">Stop is reachable from every state after Connected. Approvals can be answered on the phone or the computer, whichever responds first. Two ways to drive the phone: you on the Control tab, or an agent on the Agent tab.</div>
+
+<div style="position: absolute; left: 96px; top: 824px; font: 600 15px/20px var(--f-ui)">Later: the phone controls the computer</div>
+<div style="position: absolute; left: 96px; top: 856px; width: 1088px; font: 400 14px/21px var(--f-ui); color: var(--tx2)">Pairing, permissions and activity are built as role-neutral parts. The controlling side asks, the controlled side shows the address and code and decides what is allowed, in either direction. Nothing on the screens above needs a rename to support that.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
