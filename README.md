@@ -177,9 +177,9 @@ More: [architecture](docs/architecture.md) · [MCP server](docs/mcp.md) · [Andr
 
 | | Linux | Windows | Notes |
 |---|:---:|:---:|---|
-| Mirror and control over Wi-Fi | ✅ | ✅ | |
-| Texts, calls, photos, files, clipboard, notifications | ✅ | ✅ | |
-| AI agents on the phone (MCP) | ✅ | ✅ | |
+| Mirror and control over Wi-Fi | ✅ | 🧪 | |
+| Texts, calls, photos, files, clipboard, notifications | ✅ | 🧪 | |
+| AI agents on the phone (MCP) | ✅ | 🧪 | |
 | Anywhere (over mobile data) | 🧪 | 🧪 | beta |
 | USB cable mode (about 50 fps) | ✅ | — | needs `adb`, `ffmpeg` and scrcpy's server |
 | Call sound on the computer (Bluetooth) | 🧪 | — | |

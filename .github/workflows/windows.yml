@@ -1,4 +1,5 @@
-# Builds the Windows app on every push. On a version tag (v0.1.0) it also attaches the zip to that release.
+# Builds the Windows app on every push and starts it on a real Windows machine (a smoke test).
+# On a version tag (v0.1.0) it also attaches the zip to that release.
 name: windows
 on:
   push:
@@ -11,10 +12,44 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            engine
+            desktop
       - run: cargo build --release
         working-directory: engine
       - run: cargo build --release
         working-directory: desktop
+
+      - name: "Smoke test: the MCP server answers"
+        shell: pwsh
+        run: |
+          $env:FERRY_HOME = "$PWD\smoke-home"
+          $init = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}'
+          $list = '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+          $init, $list | engine/target/release/ferry.exe | Tee-Object mcp.txt
+          if (-not (Select-String -Quiet phone_tap mcp.txt)) { throw "ferry.exe did not list its tools" }
+
+      - name: "Smoke test: the desktop app opens and draws"
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $env:FERRY_HOME = "$PWD\smoke-home"; $env:FERRY_NO_USB = "1"; $env:FERRY_PAGE = "pair"; $env:FERRY_SELFSHOT = "$PWD\windows-shot.png"
+          $p = Start-Process desktop/target/release/ferry-desktop.exe -PassThru
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); throw "the app did not finish within 90 s" }
+          if (-not (Test-Path windows-shot.png)) { throw "the app ran but saved no picture (exit code $($p.ExitCode))" }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-test
+          path: |
+            mcp.txt
+            windows-shot.png
+            smoke-home/*.log
+          if-no-files-found: ignore
+
       - name: Zip
         shell: pwsh
         run: |

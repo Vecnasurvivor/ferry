@@ -13,7 +13,7 @@ Your phone's screen, live, in the Ferry window.
 - **Open it:** click the phone on the left. It opens full width; use pop-out for a separate window or fullscreen for the whole screen.
 - **Control it:** click to tap, click and drag to swipe, scroll wheel to scroll, type on your keyboard. Enter sends in chat apps (it presses the visible Send button); Shift+Enter makes a new line.
 - **Buttons:** Back, Home, Recents, volume, power, rotate, and a screenshot that saves to `Pictures/Ferry`.
-- **Sound:** with the USB cable, the phone's sound plays on the computer (Linux, PulseAudio or PipeWire).
+- **Sound:** over Wi-Fi, the phone's sound plays on the computer (Linux, PulseAudio or PipeWire; not yet on Windows).
 - **Protected apps stay dark.** When a banking or password app is in front, the picture is held back.
 
 The first time you open the screen, Android asks to allow screen sharing. Android requires that, and it's a one-time tap if you want (see [SECURITY.md](../SECURITY.md#smooth-video-without-asking-off-unless-you-allow-it)).
