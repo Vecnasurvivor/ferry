@@ -4,7 +4,11 @@ use crate::theme::{self, semi_font, BLUE, GREEN, ink, ink2, ink3, RED};
 use eframe::egui::{self, pos2, vec2, Align2, Color32, FontFamily, Rect, RichText, Sense, Stroke};
 use ferry::pairing::{Hub, Status};
 use qrcode::{Color, QrCode};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
+
+/// Always the newest phone app, so the computer app never carries an old one around.
+const APK_URL: &str = "https://github.com/Vecnasurvivor/ferry/releases/latest/download/ferry-android.apk";
 
 const LIFETIME: Duration = Duration::from_secs(5 * 60);
 
@@ -29,6 +33,63 @@ pub struct PairView {
     code: String,
     last_search: Option<Instant>,
     last_sweep: Option<Instant>,
+    get_app_qr: Option<egui::TextureHandle>,
+    /// What "Install over USB" is doing; empty until it is clicked.
+    usb_install: Arc<Mutex<String>>,
+}
+
+/// A QR code picture of `text`, dark on white.
+fn qr_texture(ctx: &egui::Context, name: &str, text: &str) -> egui::TextureHandle {
+    let qr = QrCode::new(text.as_bytes()).expect("the text fits in a QR code");
+    let (n, quiet, px) = (qr.width(), 2usize, 8usize);
+    let side = (n + 2 * quiet) * px;
+    let mut pixels = vec![Color32::WHITE; side * side];
+    for (i, c) in qr.to_colors().into_iter().enumerate() {
+        if c == Color::Dark {
+            let (mx, my) = ((i % n + quiet) * px, (i / n + quiet) * px);
+            for y in my..my + px {
+                for x in mx..mx + px {
+                    pixels[y * side + x] = Color32::from_rgb(0x11, 0x15, 0x1C);
+                }
+            }
+        }
+    }
+    ctx.load_texture(name, egui::ColorImage::new([side, side], pixels), egui::TextureOptions::NEAREST)
+}
+
+/// Puts the phone app on a phone plugged in with USB debugging on: download the newest, `adb install`, open it.
+fn install_over_usb(status: Arc<Mutex<String>>) {
+    use ferry::adb::output_within;
+    let say = |s: String| *status.lock().unwrap() = s;
+    if !crate::stream::usb_phone() {
+        return say("No phone found on the cable. On the phone: Settings > About phone, tap Build number 7 times, then Developer options > USB debugging on. Plug it in, tap Allow when it asks about this computer, and try again.".into());
+    }
+    say("Downloading the newest phone app…".into());
+    let apk = std::env::temp_dir().join("ferry-android.apk");
+    let mut curl = std::process::Command::new("curl"); // built into Windows 10 and 11 too
+    #[cfg(windows)]
+    std::os::windows::process::CommandExt::creation_flags(&mut curl, 0x0800_0000); // no console window
+    if !output_within(curl.args(["-fsSL", "-o"]).arg(&apk).arg(APK_URL), Duration::from_secs(180)).is_ok_and(|o| o.status.success()) {
+        return say("Could not download the phone app. Check the internet connection and try again.".into());
+    }
+    say("Installing on your phone. Watch the phone in case it asks you something.".into());
+    let out = output_within(crate::stream::adb_command().args(["install", "-r"]).arg(&apk), Duration::from_secs(180));
+    let _ = std::fs::remove_file(&apk);
+    match out {
+        Ok(o) if o.status.success() => {
+            let _ = output_within(crate::stream::adb_command().args(["shell", "am", "start", "-n", "com.ferry.app/.MainActivity"]), Duration::from_secs(10));
+            say("Done: Ferry is open on your phone. Follow its cards, then scan the QR code above.".into());
+        }
+        Ok(o) => {
+            let err = String::from_utf8_lossy(&o.stderr).to_string() + &String::from_utf8_lossy(&o.stdout);
+            say(if err.contains("UPDATE_INCOMPATIBLE") {
+                "An older test version of Ferry is on the phone. Uninstall it there first, then try again.".into()
+            } else {
+                format!("The phone said no ({}). On a Samsung, turn off Auto Blocker under Settings > Security and privacy, install, then turn it back on.", err.trim().lines().last().unwrap_or("no reason given"))
+            });
+        }
+        Err(e) => say(format!("adb did not answer ({e}). Unplug the phone, plug it in again and try once more.")),
+    }
 }
 
 /// A small pill switch. Items are (value, label, enabled). Returns true if the value changed.
@@ -60,7 +121,7 @@ fn switch_pill<T: PartialEq + Copy>(ui: &mut egui::Ui, value: &mut T, items: &[(
 
 impl PairView {
     pub fn new() -> Self {
-        PairView { tab: Tab::Qr, scope: Where::SameWifi, made: None, qr: None, address: String::new(), code: String::new(), last_search: None, last_sweep: None }
+        PairView { tab: Tab::Qr, scope: Where::SameWifi, made: None, qr: None, address: String::new(), code: String::new(), last_search: None, last_sweep: None, get_app_qr: None, usb_install: Arc::default() }
     }
 
     /// A fresh invite and its picture. The old QR code stops working at once.
@@ -69,22 +130,7 @@ impl PairView {
         if let Some(path) = ferry::guard::env_var("FERRY_INVITE_FILE") {
             let _ = std::fs::write(path, &url); // for testing the phone side without a camera
         }
-        let qr = QrCode::new(url.as_bytes()).expect("the invite fits in a QR code");
-        let (n, quiet, px) = (qr.width(), 2usize, 8usize);
-        let side = (n + 2 * quiet) * px;
-        let mut pixels = vec![Color32::WHITE; side * side];
-        for (i, c) in qr.to_colors().into_iter().enumerate() {
-            if c == Color::Dark {
-                let (mx, my) = ((i % n + quiet) * px, (i / n + quiet) * px);
-                for y in my..my + px {
-                    for x in mx..mx + px {
-                        pixels[y * side + x] = Color32::from_rgb(0x11, 0x15, 0x1C);
-                    }
-                }
-            }
-        }
-        let image = egui::ColorImage::new([side, side], pixels);
-        self.qr = Some(ctx.load_texture("pair-qr", image, egui::TextureOptions::NEAREST));
+        self.qr = Some(qr_texture(ctx, "pair-qr", &url));
         self.made = Some(Instant::now());
     }
 
@@ -127,6 +173,10 @@ impl PairView {
                     step(ui, "3", "Point it at this screen", "Then tap Allow on the phone to finish.", false);
                 });
                 ui.add_space(18.0);
+                if hub.paired().is_empty() {
+                    self.get_app(ui, &ctx);
+                    ui.add_space(14.0);
+                }
 
                 theme::glass_frame().fill(crate::theme::sheen(235)).show(ui, |ui| {
                     ui.set_width(540.0);
@@ -170,6 +220,34 @@ impl PairView {
                         }
                     });
                 }
+            });
+        });
+    }
+
+    /// No phone app yet? Scan this with the phone's camera to download it, or install it over the cable.
+    fn get_app(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let tex = self.get_app_qr.get_or_insert_with(|| qr_texture(ctx, "get-app-qr", APK_URL)).clone();
+        theme::glass_frame().show(ui, |ui| {
+            ui.set_width(540.0);
+            ui.horizontal(|ui| {
+                let (rect, _) = ui.allocate_exact_size(vec2(112.0, 112.0), Sense::hover());
+                egui::Image::new(&tex).corner_radius(8).paint_at(ui, rect);
+                ui.add_space(12.0);
+                ui.vertical(|ui| {
+                    ui.label(theme::semi("No Ferry on the phone yet?", 15.0));
+                    ui.label(theme::muted("Scan this with the phone's camera to download it. Or plug the phone in with USB debugging on, and Ferry installs it for you."));
+                    ui.add_space(6.0);
+                    let status = self.usb_install.lock().unwrap().clone();
+                    let busy = status.ends_with('…') || status.starts_with("Installing");
+                    if ui.add_enabled(!busy, egui::Button::new("Install over USB")).clicked() {
+                        *self.usb_install.lock().unwrap() = "Looking for the phone…".into();
+                        let s = self.usb_install.clone();
+                        std::thread::spawn(move || install_over_usb(s));
+                    }
+                    if !status.is_empty() {
+                        ui.label(theme::muted(&status));
+                    }
+                });
             });
         });
     }
