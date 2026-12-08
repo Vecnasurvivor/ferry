@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-12-08)
+
+- The *Anywhere* switch on the pairing screen works now: it explains that Anywhere turns on by itself once a phone is paired on the same Wi-Fi.
+
 ## 0.2.1 (2026-12-08): a real Windows installer
 
 - **Ferry-Setup.exe**: double-click to install on Windows, with Start menu, optional desktop icon, and Uninstall in *Settings > Apps*. No admin needed.
