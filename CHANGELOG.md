@@ -1,0 +1,32 @@
+# Changelog
+
+## 0.1.0 (2026-12-08): first test release
+
+The first version other people can install. Built over a few weeks and used every day on one phone before going out.
+
+**Your phone on your computer**
+- Live mirror over Wi-Fi with no cable: click to tap, scroll, type with your keyboard, Back / Home / Recents / volume / power / rotate / screenshot.
+- Pop-out window and fullscreen.
+- USB mode through scrcpy's server, about 50 fps (Linux).
+- Pair once with a QR code, or with a 16-character code; reconnects by itself after that.
+- Anywhere (beta): reach the phone over mobile data through an end-to-end encrypted iroh tunnel.
+
+**Everyday things**
+- Texts: conversation list, threads by day, reply from the computer.
+- Calls: history, dial pad, a ringing pop-up with Answer and Decline.
+- Call sound on the computer over Bluetooth (Linux, beta).
+- Photos: browse and save.
+- Files: drop files on the window to send them, received files go to Downloads/Ferry.
+- Clipboard both ways, notifications with reply and dismiss.
+- Record a lesson: a screen recording that shows agents how to do something.
+
+**AI agents**
+- MCP server with 28 tools for the phone, texts, calls and (opt-in, Linux) the computer itself.
+- Allow / Ask / Block rules per kind of action, approvals on the phone or computer, Pause all, read-only, kill switch.
+- Protected apps (banking, wallets, payments, password managers) are never shown to agents.
+- Registered agents with their own tokens and scopes (`ferry agent add`).
+- Fast repeat tapping run by the phone itself (`phone_repeat_tap`).
+- Activity tab with outlines of what an agent is about to touch; every action in `actions.log`.
+
+**Platforms**
+- Linux installer (no root), Windows zip (new, not yet tried widely), Android 11+ APK.

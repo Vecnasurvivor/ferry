@@ -1,0 +1,11 @@
+name: Idea
+description: Something Ferry should do.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Ferry to do?
+      description: And what would you use it for?
+    validations:
+      required: true

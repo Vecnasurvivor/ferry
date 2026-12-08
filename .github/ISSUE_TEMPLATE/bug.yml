@@ -1,0 +1,41 @@
+name: Something broke
+description: Tell us what went wrong, so we can fix it.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what you got instead. Screenshots help a lot.
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Pixel 7, Android 14
+    validations:
+      required: true
+  - type: dropdown
+    id: computer
+    attributes:
+      label: Computer
+      options: [Linux, Windows]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Which Linux or Windows version?
+      placeholder: Ubuntu 24.04 / Fedora 41 / Windows 11 24H2
+  - type: dropdown
+    id: how
+    attributes:
+      label: How was the phone connected?
+      options: [Same Wi-Fi, Anywhere (mobile data), USB cable, Not connected yet]
+  - type: textarea
+    id: log
+    attributes:
+      label: Activity log (optional)
+      description: The last lines of ~/.config/ferry/activity.log (Linux) or %APPDATA%\ferry\activity.log (Windows).
+      render: text
