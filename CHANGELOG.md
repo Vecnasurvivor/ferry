@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-08): a real Windows installer
+
+- **Ferry-Setup.exe**: double-click to install on Windows, with Start menu, optional desktop icon, and Uninstall in *Settings > Apps*. No admin needed.
+- **The computer app offers the phone app**: while no phone is paired, it shows a QR code to download the phone app, and an *Install over USB* button.
+
 ## 0.2.0 (2026-12-08): easier installs
 
 - **Phone app is now signed** with Ferry's own release key. If you have 0.1.0, uninstall it once and install this one; updates go on top after that.

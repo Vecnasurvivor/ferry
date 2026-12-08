@@ -93,7 +93,7 @@ irm https://raw.githubusercontent.com/Vecnasurvivor/ferry/main/install.ps1 | iex
 Ferry opens and is in your Start menu. Run the same line again to update; remove it from *Settings > Apps* like any app.
 
 - **Firewall**: when Windows asks, allow Ferry on *Private networks*. The phone connects to your computer over Wi-Fi.
-- Rather click than paste? Download [`ferry-windows-x86_64.zip`](https://github.com/Vecnasurvivor/ferry/releases/latest/download/ferry-windows-x86_64.zip), unzip it and double-click `ferry-desktop.exe`. Windows may say *"Windows protected your PC"*: click *More info*, then *Run anyway* (test builds aren't signed yet).
+- Rather click than paste? Download [**Ferry-Setup.exe**](https://github.com/Vecnasurvivor/ferry/releases/latest/download/Ferry-Setup.exe) and open it. Windows may say *"Windows protected your PC"*: click *More info*, then *Run anyway* (Ferry isn't signed with a paid certificate yet). A [zip](https://github.com/Vecnasurvivor/ferry/releases/latest/download/ferry-windows-x86_64.zip) with no installer is there too.
 
 </details>
 

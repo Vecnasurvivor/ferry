@@ -1,5 +1,5 @@
 # Builds the Windows app on every push and starts it on a real Windows machine (a smoke test).
-# On a version tag (v0.1.0) it also attaches the zip to that release.
+# On a version tag (v0.1.0) it also attaches Ferry-Setup.exe and the zip to that release.
 name: windows
 on:
   push:
@@ -54,18 +54,35 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory ferry-windows | Out-Null
-          Copy-Item engine/target/release/ferry.exe, desktop/target/release/ferry-desktop.exe, desktop/README-windows.txt, desktop/uninstall-windows.ps1 ferry-windows/
-          Copy-Item design/brand/ferry.ico ferry-windows/
-          Rename-Item ferry-windows/uninstall-windows.ps1 uninstall.ps1
+          Copy-Item engine/target/release/ferry.exe, desktop/target/release/ferry-desktop.exe, desktop/README-windows.txt, design/brand/ferry.ico ferry-windows/
           bash desktop/fetch-extras.sh ferry-windows win
           Compress-Archive ferry-windows/* ferry-windows-x86_64.zip
+      - name: Installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          $v = if ($env:GITHUB_REF_NAME -like 'v*') { $env:GITHUB_REF_NAME.Substring(1) } else { 'dev' }
+          & $iscc /Q "/DVersion=$v" desktop/ferry.iss
+          if (-not (Test-Path Ferry-Setup.exe)) { throw "no installer was made" }
+      - name: "Smoke test: the installer installs and uninstalls"
+        shell: pwsh
+        run: |
+          Start-Process ./Ferry-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          $app = "$env:LOCALAPPDATA\Ferry"
+          foreach ($f in 'ferry-desktop.exe','ferry.exe','adb.exe','scrcpy-server','unins000.exe') { if (-not (Test-Path "$app\$f")) { throw "$f was not installed" } }
+          Start-Process "$app\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES' -Wait
+          Start-Sleep 3
+          if (Test-Path "$app\ferry-desktop.exe") { throw "uninstall left Ferry behind" }
       - uses: actions/upload-artifact@v4
         with:
           name: ferry-windows-x86_64
-          path: ferry-windows-x86_64.zip
+          path: |
+            ferry-windows-x86_64.zip
+            Ferry-Setup.exe
       - name: Attach to the release
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$env:GITHUB_REF_NAME" ferry-windows-x86_64.zip --clobber
+        run: gh release upload "$env:GITHUB_REF_NAME" ferry-windows-x86_64.zip Ferry-Setup.exe --clobber
