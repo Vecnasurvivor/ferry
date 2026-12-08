@@ -21,6 +21,9 @@ import java.util.Locale
  * The app's home, with the board's floating bottom bar: Home, Share, Permissions, Activity (board: android-home,
  * android-share, android-permissions, android-activity). Share is an empty state until Phase 3.
  */
+/** Where people get the computer app. */
+const val COMPUTER_DOWNLOAD = "github.com/Vecnasurvivor/ferry"
+
 class MainActivity : Activity() {
 
     private enum class Tab(val label: String, val icon: Int) {
@@ -225,6 +228,15 @@ class MainActivity : Activity() {
                 else -> "Scan the QR code on your computer to connect"
             }
             addView(Ui.row(this@MainActivity, R.drawable.ic_monitor, if (connected) Ui.GREEN else Ui.INK3, if (connected) Session.computer else "No computer yet", detail))
+            if (!connected && Store.computers(this@MainActivity).isEmpty()) {
+                // No computer app yet: the link to send to yourself, since it is installed on the computer, not here.
+                addView(Ui.space(this@MainActivity, 8))
+                addView(Ui.text(this@MainActivity, "No Ferry on your computer yet? Open $COMPUTER_DOWNLOAD on the computer, or send yourself the link.", 13.5f, Ui.INK3))
+                addView(Ui.button(this@MainActivity, "Send me the computer link", Ui.Kind.SECONDARY) {
+                    startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
+                        .putExtra(Intent.EXTRA_TEXT, "Ferry for your computer (Windows and Linux): https://$COMPUTER_DOWNLOAD"), "Send the link"))
+                })
+            }
             if (connected) {
                 addView(Ui.divider(this@MainActivity))
                 addView(controlRow(R.drawable.ic_pause, Ui.RED, "Allow agents to act", "Turn off to pause all control.", switchView(!p.getBoolean("paused", false)) { Agents.setFlag(this@MainActivity, "paused", !it) }))

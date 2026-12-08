@@ -110,7 +110,7 @@ These rules are enforced on the phone, so they hold even if something on the com
 
 ## Agents using your computer
 
-Off by default, Linux only. With *Let agents use this computer* on (Agents tab), agents can take screenshots of your computer and click, scroll, type and press keys on it. That's handy for jobs that move between phone and laptop.
+Off by default, on Linux and Windows (new on Windows; on Windows it uses the main screen). With *Let agents use this computer* on (Agents tab), agents can take screenshots of your computer and click, scroll, type and press keys on it. That's handy for jobs that move between phone and laptop.
 
 - You get a notice when an agent first acts on your computer.
 - *Pause all agents* stops it, and every action shows in Activity.

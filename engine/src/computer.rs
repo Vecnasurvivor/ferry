@@ -1,9 +1,36 @@
 //! This computer, for agents: a picture of the screen, and a virtual mouse and keyboard (Linux uinput, which works under
-//! Wayland too). Only used when you turn on "Let agents use this computer" in Ferry.
+//! Wayland too; on Windows, SendInput fed the same events). Only used when you turn on "Let agents use this computer" in Ferry.
 
-use std::{fs::File, io::Write, path::Path, sync::Mutex, thread, time::Duration};
+#[cfg(not(windows))]
+use std::{fs::File, io::Write};
+use std::{path::Path, sync::Mutex, thread, time::Duration};
+
+/// The main screen as PNG bytes, in real pixels, without any pop-up. Windows' own PowerShell takes it.
+#[cfg(windows)]
+pub fn screenshot(home: &Path) -> Result<Vec<u8>, String> {
+    use std::os::windows::process::CommandExt;
+    const SHOT: &str = "Add-Type 'using System.Runtime.InteropServices; public class Dpi { [DllImport(\"user32.dll\")] public static extern bool SetProcessDPIAware(); }'
+[Dpi]::SetProcessDPIAware() | Out-Null
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+$b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+$img = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+[System.Drawing.Graphics]::FromImage($img).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+$img.Save($env:FERRY_SHOT_FILE, [System.Drawing.Imaging.ImageFormat]::Png)";
+    std::fs::create_dir_all(home).map_err(|e| e.to_string())?;
+    let file = home.join("shot.png");
+    let out = std::process::Command::new("powershell")
+        .args(["-NoProfile", "-NonInteractive", "-Command", SHOT])
+        .env("FERRY_SHOT_FILE", &file)
+        .creation_flags(0x0800_0000) // no console window
+        .output()
+        .map_err(|e| e.to_string())?;
+    let png = std::fs::read(&file).map_err(|_| format!("Ferry cannot take a picture of this screen: {}", String::from_utf8_lossy(&out.stderr).trim()));
+    let _ = std::fs::remove_file(&file); // never left lying around
+    png
+}
 
 /// The whole screen as PNG bytes, without any pop-up.
+#[cfg(not(windows))]
 pub fn screenshot(home: &Path) -> Result<Vec<u8>, String> {
     let dir = home.join("shot");
     let _ = std::fs::remove_dir_all(&dir);
@@ -50,6 +77,7 @@ extern "C" {
     fn ioctl(fd: i32, request: u64, ...) -> i32;
 }
 
+#[cfg_attr(windows, allow(dead_code))]
 const EV_SYN: u16 = 0;
 const EV_KEY: u16 = 1;
 const EV_REL: u16 = 2;
@@ -61,14 +89,23 @@ const REL_WHEEL: u16 = 8;
 const REL_HWHEEL: u16 = 6;
 
 /// A virtual device made through /dev/uinput. Closing the file removes it.
+#[cfg(not(windows))]
 struct Device(File);
 
+#[cfg(not(any(target_os = "linux", windows)))]
 impl Device {
-    #[cfg(not(target_os = "linux"))]
     fn new(_: &str, _: &[u16], _: Option<(i32, i32)>) -> Result<Device, String> {
-        Err("Agents can use the computer on Linux only, for now.".into())
+        Err("Agents can use the computer on Linux and Windows only, for now.".into())
     }
+    fn emit(&self, _: u16, _: u16, _: i32) {}
+    fn sync(&self) {}
+}
 
+#[cfg(windows)]
+use win::Device;
+
+#[cfg(target_os = "linux")]
+impl Device {
     #[cfg(target_os = "linux")]
     fn new(name: &str, keys: &[u16], absolute: Option<(i32, i32)>) -> Result<Device, String> {
         use std::os::fd::AsRawFd;
@@ -118,6 +155,96 @@ impl Device {
     fn sync(&self) {
         self.emit(EV_SYN, 0, 0);
         thread::sleep(Duration::from_millis(8));
+    }
+}
+
+/// On Windows the same events go out through SendInput. Linux key codes 1 to 88 are the keyboard's own scan codes,
+/// so they pass straight through; the arrows and their neighbours are "extended" scan codes.
+#[cfg(windows)]
+mod win {
+    use super::*;
+    use std::cell::Cell;
+
+    #[repr(C)]
+    #[derive(Clone, Copy)]
+    struct MouseInput { dx: i32, dy: i32, data: i32, flags: u32, time: u32, extra: usize }
+    #[repr(C)]
+    #[derive(Clone, Copy)]
+    struct KeyInput { vk: u16, scan: u16, flags: u32, time: u32, extra: usize }
+    #[repr(C)]
+    union Either { mouse: MouseInput, key: KeyInput }
+    #[repr(C)]
+    struct Input { kind: u32, either: Either }
+
+    #[link(name = "user32")]
+    extern "system" {
+        fn SendInput(count: u32, inputs: *const Input, size: i32) -> u32;
+    }
+
+    fn send(input: Input) {
+        unsafe { SendInput(1, &input, std::mem::size_of::<Input>() as i32) };
+    }
+
+    fn mouse(dx: i32, dy: i32, data: i32, flags: u32) {
+        send(Input { kind: 0, either: Either { mouse: MouseInput { dx, dy, data, flags, time: 0, extra: 0 } } });
+    }
+
+    /// Linux key code to (scan code, extended).
+    fn scan(code: u16) -> (u16, bool) {
+        match code {
+            102 => (0x47, true), // home
+            103 => (0x48, true), // up
+            104 => (0x49, true), // page up
+            105 => (0x4B, true), // left
+            106 => (0x4D, true), // right
+            107 => (0x4F, true), // end
+            108 => (0x50, true), // down
+            109 => (0x51, true), // page down
+            110 => (0x52, true), // insert
+            111 => (0x53, true), // delete
+            125 => (0x5B, true), // Windows key
+            c => (c, false),
+        }
+    }
+
+    /// Mouse or keyboard; the mouse remembers where it is asked to go until the next sync.
+    pub struct Device { size: Option<(i32, i32)>, x: Cell<i32>, y: Cell<i32>, moved: Cell<bool> }
+
+    impl Device {
+        pub fn new(_: &str, _: &[u16], absolute: Option<(i32, i32)>) -> Result<Device, String> {
+            Ok(Device { size: absolute, x: Cell::new(0), y: Cell::new(0), moved: Cell::new(false) })
+        }
+
+        pub fn emit(&self, kind: u16, code: u16, value: i32) {
+            const WHEEL: u32 = 0x0800;
+            const HWHEEL: u32 = 0x1000;
+            match (kind, code) {
+                (EV_ABS, 0) => { self.x.set(value); self.moved.set(true) }
+                (EV_ABS, 1) => { self.y.set(value); self.moved.set(true) }
+                (EV_REL, REL_WHEEL) => mouse(0, 0, value * 120, WHEEL), // both: positive is up
+                (EV_REL, REL_HWHEEL) => mouse(0, 0, value * 120, HWHEEL),
+                (EV_KEY, BTN_LEFT) => mouse(0, 0, 0, if value == 1 { 0x0002 } else { 0x0004 }),
+                (EV_KEY, BTN_RIGHT) => mouse(0, 0, 0, if value == 1 { 0x0008 } else { 0x0010 }),
+                (EV_KEY, BTN_MIDDLE) => mouse(0, 0, 0, if value == 1 { 0x0020 } else { 0x0040 }),
+                (EV_KEY, c) => {
+                    let (scan, extended) = scan(c);
+                    let flags = 0x0008 | if extended { 0x0001 } else { 0 } | if value == 0 { 0x0002 } else { 0 }; // SCANCODE, EXTENDEDKEY, KEYUP
+                    send(Input { kind: 1, either: Either { key: KeyInput { vk: 0, scan, flags, time: 0, extra: 0 } } });
+                }
+                _ => {}
+            }
+        }
+
+        pub fn sync(&self) {
+            const MOVE: u32 = 0x0001;
+            const ABSOLUTE: u32 = 0x8000;
+            if let (true, Some((w, h))) = (self.moved.replace(false), self.size) {
+                // Absolute moves count 0 to 65535 across the main screen, whatever its scaling.
+                let to = |v: i32, n: i32| (v.clamp(0, n - 1) as i64 * 65535 / (n - 1).max(1) as i64) as i32;
+                mouse(to(self.x.get(), w), to(self.y.get(), h), 0, MOVE | ABSOLUTE);
+            }
+            thread::sleep(Duration::from_millis(8));
+        }
     }
 }
 
@@ -325,6 +452,28 @@ mod tests {
         png.push(0);
         assert_eq!(png_size(&png), Some((1920, 1080)));
     }
+}
+
+/// On a Windows desktop (CI has one): a real screenshot, and the pointer goes where it is told.
+#[cfg(windows)]
+#[test]
+fn windows_screen_and_pointer() {
+    #[repr(C)]
+    struct Point { x: i32, y: i32 }
+    #[link(name = "user32")]
+    extern "system" {
+        fn GetCursorPos(p: *mut Point) -> i32;
+        fn GetSystemMetrics(i: i32) -> i32;
+    }
+    let png = screenshot(&std::env::temp_dir().join("ferry-test")).unwrap();
+    let size = png_size(&png).expect("a PNG");
+    point(size, size.0 as i32 / 4, size.1 as i32 / 3).unwrap();
+    thread::sleep(Duration::from_millis(200));
+    let mut p = Point { x: 0, y: 0 };
+    unsafe { GetCursorPos(&mut p) };
+    // This test is not DPI-aware, so it sees scaled coordinates: compare in fractions of the screen.
+    let (w, h) = unsafe { (GetSystemMetrics(0), GetSystemMetrics(1)) };
+    assert!((p.x as f32 / w as f32 - 0.25).abs() < 0.02 && (p.y as f32 / h as f32 - 0.333).abs() < 0.02, "pointer at {},{} of {w}x{h}", p.x, p.y);
 }
 
 /// By hand only (`cargo test --release live_point -- --ignored`): moves the pointer to the middle, no click, and saves

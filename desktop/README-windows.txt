@@ -11,7 +11,8 @@ It installs Ferry with a Start menu entry and an Uninstall button in Settings > 
 
 Works on Windows: seeing and controlling the phone over Wi-Fi or a USB cable, photos, files, clipboard, texts and calls, agents (Claude Code, Codex) through MCP.
 USB cable: turn on USB debugging on the phone (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging) and allow this computer when the phone asks. Some phones need their maker's USB driver.
-Linux only for now: call sound on the computer, phone sound over the cable, agents using the computer.
+Agents using the computer (Agents tab, off by default) are new on Windows: tell us how it goes.
+Linux only for now: call sound on the computer, phone sound over the cable.
 
 Problems: report them in the project's Issues on GitHub with your Windows version and phone model.
 Logs: %APPDATA%\ferry\activity.log

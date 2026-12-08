@@ -186,7 +186,7 @@ More: [architecture](docs/architecture.md) · [MCP server](docs/mcp.md) · [Andr
 | Anywhere (over mobile data) | 🧪 | 🧪 | beta |
 | USB cable mode (about 50 fps) | ✅ | 🧪 | adb and scrcpy's server come with Ferry |
 | Call sound on the computer (Bluetooth) | 🧪 | — | |
-| Agents using the computer itself | ✅ | — | needs uinput |
+| Agents using the computer itself | ✅ | 🧪 | Linux needs uinput |
 
 🧪 = built, being tested. The Windows build is brand new: if you try it, [tell me how it went](https://github.com/Vecnasurvivor/ferry/issues).
 
