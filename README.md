@@ -10,7 +10,7 @@
 See and control your phone from your laptop. Read and send texts, take calls, grab photos, move files.<br>
 No cable, no account, no cloud. And when you want, let your AI agents use the phone too, with you holding the leash.
 
-[![Release](https://img.shields.io/github/v/release/vecnasurvivor-en/ferry?include_prereleases&label=release&color=1463F3)](https://github.com/vecnasurvivor-en/ferry/releases)
+[![Release](https://img.shields.io/github/v/release/Vecnasurvivor/ferry?include_prereleases&label=release&color=1463F3)](https://github.com/Vecnasurvivor/ferry/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1463F3)](LICENSE)
 ![Platforms](https://img.shields.io/badge/runs%20on-Linux%20%C2%B7%20Windows%20%C2%B7%20Android%2011%2B-11151C)
 ![Made with Rust and Kotlin](https://img.shields.io/badge/made%20with-Rust%20%2B%20Kotlin-11151C)
@@ -63,7 +63,7 @@ Nothing did all of that, so I built Ferry:
 
 ## Install
 
-Ferry has two parts, the **phone app** and the **computer app**. Get both from the [latest release](https://github.com/vecnasurvivor-en/ferry/releases/latest).
+Ferry has two parts, the **phone app** and the **computer app**. Get both from the [latest release](https://github.com/Vecnasurvivor/ferry/releases/latest).
 
 ### 1. On your phone (Android 11 or newer)
 
@@ -81,7 +81,7 @@ adb install ferry-android.apk
 <summary><b>🐧 Linux</b> (x86_64, no root needed)</summary>
 
 ```bash
-curl -fLO https://github.com/vecnasurvivor-en/ferry/releases/latest/download/ferry-linux-x86_64.run
+curl -fLO https://github.com/Vecnasurvivor/ferry/releases/latest/download/ferry-linux-x86_64.run
 sh ferry-linux-x86_64.run
 ```
 
@@ -95,7 +95,7 @@ Ferry is now in your app menu. To remove it: `sh ferry-linux-x86_64.run --uninst
 In PowerShell:
 
 ```powershell
-Invoke-WebRequest https://github.com/vecnasurvivor-en/ferry/releases/latest/download/ferry-windows-x86_64.zip -OutFile ferry.zip
+Invoke-WebRequest https://github.com/Vecnasurvivor/ferry/releases/latest/download/ferry-windows-x86_64.zip -OutFile ferry.zip
 Expand-Archive ferry.zip "$env:LOCALAPPDATA\Ferry"
 & "$env:LOCALAPPDATA\Ferry\ferry-desktop.exe"
 ```
@@ -185,14 +185,14 @@ More: [architecture](docs/architecture.md) · [MCP server](docs/mcp.md) · [Andr
 | Call sound on the computer (Bluetooth) | 🧪 | — | |
 | Agents using the computer itself | ✅ | — | needs uinput |
 
-🧪 = built, being tested. The Windows build is brand new: if you try it, [tell me how it went](https://github.com/vecnasurvivor-en/ferry/issues).
+🧪 = built, being tested. The Windows build is brand new: if you try it, [tell me how it went](https://github.com/Vecnasurvivor/ferry/issues).
 
 ## Build from source
 
 You need Rust (stable) and, for the phone app, JDK 17 and the Android SDK.
 
 ```bash
-git clone https://github.com/vecnasurvivor-en/ferry && cd ferry
+git clone https://github.com/Vecnasurvivor/ferry && cd ferry
 (cd engine && cargo build --release)     # the `ferry` MCP server
 (cd desktop && cargo build --release)    # the desktop app
 (cd android && ./gradlew assembleDebug)  # the phone app
@@ -248,7 +248,7 @@ Android 11 or newer. It runs every day on a Xiaomi phone; other brands should wo
 
 ## Contributing
 
-Ferry is young and built by one person, so bug reports are gold. Open an [issue](https://github.com/vecnasurvivor-en/ferry/issues/new/choose) with your phone model, Android version and computer system. Pull requests welcome: keep them small, keep the code simple, and run `cargo test` in `engine/`.
+Ferry is young and built by one person, so bug reports are gold. Open an [issue](https://github.com/Vecnasurvivor/ferry/issues/new/choose) with your phone model, Android version and computer system. Pull requests welcome: keep them small, keep the code simple, and run `cargo test` in `engine/`.
 
 ## Credits
 
