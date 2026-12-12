@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 (2026-12-13): safer, sharper pairing, Enter sends
+
+- **Security**: updated the JSON library (three advisories, one a crash on hostile input). APK now also uses v3 signing.
+- **Pairing**: smaller, sharper QR code that scans more easily, QR-only scanner, firewall fix button, Play Protect hint.
+- **Enter sends** when typing to the phone and in "Send to phone"; Shift+Enter makes a new line.
+- **Checksums**: `SHA256SUMS` is published with each release so you can check your download.
+- Ferry controls Android phones only; iPhone is not possible.
+
 ## 0.3.0 (2026-12-08): Windows catches up, and a website
 
 - **Website**: [getferry.vercel.app](https://getferry.vercel.app), with separate Windows, Android and Linux downloads.

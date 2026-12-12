@@ -12,7 +12,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.journeyapps.barcodescanner.BarcodeCallback
 import com.journeyapps.barcodescanner.BarcodeResult
+import com.google.zxing.BarcodeFormat
 import com.journeyapps.barcodescanner.DecoratedBarcodeView
+import com.journeyapps.barcodescanner.DefaultDecoderFactory
 
 /** Scan the QR code shown on the computer. The camera is used only to read this code. */
 class ScanActivity : Activity() {
@@ -48,6 +50,8 @@ class ScanActivity : Activity() {
         super.onCreate(savedInstanceState)
         scanner = DecoratedBarcodeView(this)
         scanner.setStatusText("")
+        // Only QR codes, tried both ways round: faster and fewer misses on cheap cameras.
+        scanner.barcodeView.decoderFactory = DefaultDecoderFactory(listOf(BarcodeFormat.QR_CODE), null, null, 2)
         info = Ui.text(this, "On your computer, open Ferry and choose Pair a phone.", 15f, Ui.INK2)
 
         val top = Ui.card(this).apply {
@@ -105,6 +109,8 @@ class ScanActivity : Activity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (grantResults.firstOrNull() != PackageManager.PERMISSION_GRANTED) {
             info.text = "Ferry needs the camera to read the code. You can also enter a code instead."
+        } else if (!busy) {
+            scanner.resume()
         }
     }
 }

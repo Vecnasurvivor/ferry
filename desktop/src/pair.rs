@@ -40,8 +40,9 @@ pub struct PairView {
 
 /// A QR code picture of `text`, dark on white.
 fn qr_texture(ctx: &egui::Context, name: &str, text: &str) -> egui::TextureHandle {
-    let qr = QrCode::new(text.as_bytes()).expect("the text fits in a QR code");
-    let (n, quiet, px) = (qr.width(), 2usize, 8usize);
+    // Level L = fewest modules, so the biggest squares on screen; a screen is clean, it needs no repair data. Quiet border of 4 as the standard asks.
+    let qr = QrCode::with_error_correction_level(text.as_bytes(), qrcode::EcLevel::L).expect("the text fits in a QR code");
+    let (n, quiet, px) = (qr.width(), 4usize, 8usize);
     let side = (n + 2 * quiet) * px;
     let mut pixels = vec![Color32::WHITE; side * side];
     for (i, c) in qr.to_colors().into_iter().enumerate() {
@@ -225,9 +226,16 @@ impl PairView {
                         ui.label(theme::semi("Your firewall may block the phone", 15.0));
                         ui.label(theme::muted("ufw is on. If the phone cannot find this computer, allow Ferry on your home network once, then scan again:"));
                         ui.label(RichText::new(&cmd).monospace().size(12.5).color(ink2()));
-                        if theme::quiet(ui, "Copy command").clicked() {
-                            ui.ctx().copy_text(cmd);
-                        }
+                        ui.horizontal(|ui| {
+                            if theme::primary(ui, "Allow it for me").clicked() {
+                                // pkexec asks for the computer's password in its own window; Ferry never sees it.
+                                let (a, b) = (hub.port.to_string() + ":" + &(hub.port + 19).to_string(), "192.168.0.0/16");
+                                let _ = std::process::Command::new("pkexec").args(["ufw", "allow", "from", b, "to", "any", "port", &a, "proto", "tcp"]).spawn();
+                            }
+                            if theme::quiet(ui, "Copy command").clicked() {
+                                ui.ctx().copy_text(cmd);
+                            }
+                        });
                     });
                 }
             });
@@ -246,6 +254,7 @@ impl PairView {
                 ui.vertical(|ui| {
                     ui.label(theme::semi("No Ferry on the phone yet?", 15.0));
                     ui.label(theme::muted("Scan this with the phone's camera to download it. Or plug the phone in with USB debugging on, and Ferry installs it for you."));
+                    ui.label(theme::muted("If Google Play Protect blocks it: tap More details, then Install anyway. Ferry is not on the Play Store yet, and Play Protect warns about every app it does not know."));
                     ui.add_space(6.0);
                     let status = self.usb_install.lock().unwrap().clone();
                     let busy = status.ends_with('…') || status.starts_with("Installing");
@@ -268,11 +277,15 @@ impl PairView {
         ui.label(theme::muted("Nothing to type. The code inside refreshes every few minutes."));
         ui.add_space(12.0);
         if let Some(tex) = &self.qr {
-            let (rect, _) = ui.allocate_exact_size(vec2(276.0, 276.0), Sense::hover());
+            // Whole pixels per square (never a fraction): blurred or uneven squares are what make cheap phone cameras fail.
+            let ppp = ui.ctx().pixels_per_point();
+            let per = ((300.0 * ppp) / tex.size()[0] as f32 * 8.0).floor().max(1.0) / 8.0; // screen pixels per texture pixel, in steps of 1/8 => whole per square
+            let side = tex.size()[0] as f32 * per / ppp;
+            let (rect, _) = ui.allocate_exact_size(vec2(side + 24.0, side + 24.0), Sense::hover());
             ui.painter().add(theme::shadow().as_shape(rect, 22.0));
-            ui.painter().rect_filled(rect, 22.0, theme::surface());
+            ui.painter().rect_filled(rect, 22.0, Color32::WHITE);
             ui.painter().rect_stroke(rect, 22.0, Stroke::new(1.0, crate::theme::tint(20)), egui::StrokeKind::Inside);
-            egui::Image::new(tex).corner_radius(14).paint_at(ui, rect.shrink(12.0));
+            egui::Image::new(tex).fit_to_exact_size(vec2(side, side)).paint_at(ui, Rect::from_center_size(rect.center(), vec2(side, side)));
         }
         ui.add_space(10.0);
         let left = LIFETIME.saturating_sub(self.made.map_or(LIFETIME, |t| t.elapsed())).as_secs();

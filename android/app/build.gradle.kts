@@ -11,8 +11,8 @@ android {
         applicationId = "com.ferry.app"
         minSdk = 30 // AccessibilityService.takeScreenshot needs Android 11
         targetSdk = 34
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.3.1"
     }
     // The release key lives outside the repo: set ferryStoreFile, ferryStorePassword and ferryKeyAlias in
     // ~/.gradle/gradle.properties. Without them only the debug build can be made.
@@ -23,6 +23,7 @@ android {
             storePassword = providers.gradleProperty("ferryStorePassword").get()
             keyAlias = providers.gradleProperty("ferryKeyAlias").get()
             keyPassword = storePassword
+            enableV3Signing = true // lets a future key rotation work
         }
         buildTypes.getByName("release").signingConfig = signingConfigs.getByName("release")
     }

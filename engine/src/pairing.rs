@@ -116,6 +116,7 @@ pub fn addresses() -> Vec<String> {
         .unwrap_or_default()
         .into_iter()
         .filter(|i| !i.is_loopback())
+        .filter(|i| !["docker", "br-", "veth", "virbr", "tailscale"].iter().any(|p| i.name.starts_with(p))) // not reachable from a phone; they only make the QR code denser
         .filter_map(|i| match i.ip() {
             std::net::IpAddr::V4(ip) if !ip.is_link_local() => Some(ip.to_string()),
             _ => None,
@@ -215,7 +216,7 @@ impl Hub {
             state.status = Status::Waiting; // a new invite starts a new pairing, whatever happened before
         }
         drop(state);
-        Invite { name: self.name.clone(), addrs: addresses().into_iter().map(|a| format!("{a}:{}", self.port)).collect(), id, secret }
+        Invite { name: self.name.clone(), addrs: addresses().into_iter().take(3).map(|a| format!("{a}:{}", self.port)).collect(), id, secret } // few addresses = a small, easy QR code
     }
 
     pub fn status(&self) -> Status {

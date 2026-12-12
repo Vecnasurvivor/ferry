@@ -173,11 +173,12 @@ impl FilesView {
                     }
                 });
                 ui.add_space(6.0);
-                ui.add(egui::TextEdit::multiline(&mut self.text).hint_text("Type or paste text to send to the phone (empty: your clipboard)").desired_rows(2).desired_width(f32::INFINITY).margin(egui::Margin::symmetric(12, 10)));
+                let field = ui.add(egui::TextEdit::multiline(&mut self.text).hint_text("Type or paste text, Enter sends (Shift+Enter: new line)").desired_rows(2).desired_width(f32::INFINITY).margin(egui::Margin::symmetric(12, 10)));
                 ui.horizontal(|ui| {
                     let can_send = linked && self.direction != Direction::ToComputer;
-                    if ui.add_enabled(can_send, egui::Button::new(RichText::new("Send to phone").color(Color32::WHITE).font(semi_font(14.0))).fill(BLUE).corner_radius(18).min_size(vec2(130.0, 36.0))).clicked() {
-                        let text = if self.text.trim().is_empty() { clipboard_text().unwrap_or_default() } else { self.text.clone() };
+                    let enter = can_send && field.has_focus() && !self.text.trim().is_empty() && ui.input(|i| i.key_pressed(egui::Key::Enter) && !i.modifiers.shift);
+                    if ui.add_enabled(can_send, egui::Button::new(RichText::new("Send to phone").color(Color32::WHITE).font(semi_font(14.0))).fill(BLUE).corner_radius(18).min_size(vec2(130.0, 36.0))).clicked() || enter {
+                        let text = if self.text.trim().is_empty() { clipboard_text().unwrap_or_default() } else { self.text.trim_end().to_string() };
                         match files.send_clip(&text, false) {
                             Ok(()) => self.text.clear(),
                             Err(e) => self.flash = Some((Instant::now(), e)),

@@ -65,6 +65,8 @@ Nothing did all of that, so I built Ferry:
 
 Ferry has two parts, the **phone app** and the **computer app**. Get both from the [latest release](https://github.com/Vecnasurvivor/ferry/releases/latest).
 
+> **iPhone?** Not possible: iOS does not let one app see or tap another app, so Ferry controls Android phones only.
+
 ### 1. On your phone (Android 11 or newer)
 
 Download **`ferry-android.apk`** on the phone and open it. Android asks whether your browser or file manager may install apps: allow it for this file.

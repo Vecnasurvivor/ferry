@@ -675,6 +675,11 @@ impl Stream {
         self.send_control(&m);
     }
 
+    /// Is this the cable stream (no Ferry link carrying it)?
+    pub fn usb(&self) -> bool {
+        self.link.is_none()
+    }
+
     /// Editing keys from your keyboard: "backspace", "delete", "left", "right", "enter".
     pub fn edit(&self, action: &str) {
         if self.link.is_some() {

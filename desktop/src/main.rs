@@ -1018,7 +1018,12 @@ impl Ferry {
                     egui::Key::Delete => stream.edit("delete"),
                     egui::Key::ArrowLeft => stream.edit("left"),
                     egui::Key::ArrowRight => stream.edit("right"),
-                    egui::Key::Enter => stream.edit(if modifiers.shift { "newline" } else { "enter" }), // Enter sends, Shift+Enter is a new line
+                    // Enter sends, Shift+Enter is a new line. Over USB a plain Enter key only makes a new line in chat apps,
+                    // so ask the Ferry app on the phone (when it is linked) to press Send.
+                    egui::Key::Enter if !modifiers.shift && stream.usb() && self.agents.snapshot().phone_linked => {
+                        self.agents.ask_phone(serde_json::json!({"op": "edit", "action": "enter"}));
+                    }
+                    egui::Key::Enter => stream.edit(if modifiers.shift { "newline" } else { "enter" }),
                     _ => {}
                 },
                 _ => {}
